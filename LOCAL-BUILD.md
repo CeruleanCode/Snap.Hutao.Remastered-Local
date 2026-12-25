@@ -1,0 +1,27 @@
+# 本地离线版构建与运行说明
+
+本目录是基于社区归档 upstream-final 的本地离线版，已移除/隐藏胡桃官方服务器依赖（账号、祈愿云、公告、攻略、统计上传、更新、在线壁纸/图片、遥测等），本地元数据位于 `Resource/Snap.Metadata/Genshin`（15 种语言）。
+
+## 构建
+
+```powershell
+dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore
+```
+
+## 运行（必须部署到工作区之外）
+
+`H:\mycode` 带有 Windows Low 完整性标签。直接运行 `bin` 下的 exe 会得到 Low 完整性进程，无法写入默认数据目录 `%LOCALAPPDATA%\SnapHutaoRemastered\Userdata.db`（Medium），首次写库（例如通过 `hutao://launch` 快捷方式启动游戏）会报 `SQLite Error 8: 'attempt to write a readonly database'`。
+
+因此请用脚本部署后再运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/Deploy-Local.ps1 -Launch
+```
+
+脚本会重新构建（可用 `-NoBuild` 跳过），并复制 Release 输出到 `%LOCALAPPDATA%\Programs\SnapHutaoRemastered`。从该位置启动后，程序会自动把 `hutao://` 协议和开始菜单快捷方式指向这个 Medium 完整性的 exe。
+
+## Island 内容分发
+
+- 仓库：https://github.com/CeruleanCode/Snap.ContentDelivery
+- 客户端固定该仓库，按游戏版本读取 `manifest.json`，验证 ECDSA P-256 签名（内嵌公钥）以及 FullTrust / UnlockerIsland DLL 的 SHA-256 与大小后才注入；校验失败不会注入。
+- 仓库内含 `FullTrust.exe`（来源 zh8416/Snap.ContentDelivery 提交 d4dbbe89，无公开源码，见 THIRD_PARTY_NOTICES.md）与 7.3.0 UnlockerIsland DLL（zh8416 CI artifact 17685536703，源码提交 e25782b65fb492e05e143e881cb5254a5541d2ef）。

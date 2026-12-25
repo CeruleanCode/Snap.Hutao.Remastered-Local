@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  DocumentLink: offline placeholders, no remote navigation  -->
+    <x:String x:Key="DocumentLink_BugReport">https://example.invalid/</x:String>
+    <x:String x:Key="DocumentLink_Home">https://example.invalid/</x:String>
+    <x:String x:Key="DocumentLink_MhyAccountSwitch">https://example.invalid/</x:String>
+    <x:String x:Key="DocumentLink_Loopback">https://example.invalid/</x:String>
+    <x:String x:Key="DocumentLink_Sponsor">https://example.invalid/</x:String>
+
+    <!--  Other  -->
+    <x:String x:Key="HolographicHat_GetToken_Release">https://github.com/HolographicHat/GetToken/releases/latest</x:String>
+    <x:String x:Key="Sponsor_Afadian">https://example.invalid/</x:String>
+    <x:String x:Key="IconGame">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+
+    <!--  AvatarCard  -->
+    <x:String x:Key="UI_AvatarIcon_Costume_Card">ms-appx:///Resource/Icon/UI_Icon_Paimon_Unequipped.png</x:String>
+
+    <!--  Bg  -->
+    <x:String x:Key="UI_ItemIcon_None">ms-appx:///Resource/ItemIcon/UI_ImgSign_ItemIcon.png</x:String>
+
+    <!--  Mark  -->
+    <x:String x:Key="UI_MarkQuest_Events_Proce">ms-appx:///Resource/Icon/UI_Icon_Fetter.png</x:String>
+    <x:String x:Key="UI_MarkQuest_Events_Start">ms-appx:///Resource/Icon/UI_Icon_Fetter.png</x:String>
+    <x:String x:Key="UI_MarkQuest_Main_Proce">ms-appx:///Resource/Icon/UI_Icon_Fetter.png</x:String>
+    <x:String x:Key="UI_MarkQuest_Main_Start">ms-appx:///Resource/Icon/UI_Icon_Fetter.png</x:String>
+    <x:String x:Key="UI_MarkTower">ms-appx:///Resource/Icon/UI_Icon_Tower_Star.png</x:String>
+    <!--  ItemIcon  -->
+    <x:String x:Key="UI_ItemIcon_106">ms-appx:///Resource/Icon/UI_ItemIcon_106.png</x:String>
+    <x:String x:Key="UI_ItemIcon_201">ms-appx:///Resource/Icon/UI_ItemIcon_201.png</x:String>
+    <x:String x:Key="UI_ItemIcon_202">ms-appx:///Resource/ItemIcon/UI_ImgSign_ItemIcon.png</x:String>
+    <x:String x:Key="UI_ItemIcon_204">ms-appx:///Resource/ItemIcon/UI_ImgSign_ItemIcon.png</x:String>
+    <x:String x:Key="UI_ItemIcon_210">ms-appx:///Resource/Icon/UI_ItemIcon_210.png</x:String>
+    <x:String x:Key="UI_ItemIcon_220021">ms-appx:///Resource/ItemIcon/UI_ImgSign_ItemIcon.png</x:String>
+
+    <!--  EmotionIcon  -->
+    <x:String x:Key="UI_EmotionIcon52">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon71">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon89">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon250">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon271">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon272">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon293">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon433">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon445">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon585">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+    <x:String x:Key="UI_EmotionIcon776">ms-appx:///Resource/Icon/UI_Icon_Paimon.png</x:String>
+</ResourceDictionary>
