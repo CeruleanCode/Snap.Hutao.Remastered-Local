@@ -33,7 +33,33 @@ public sealed partial class ImageCacheDownloadOperation : IImageCacheDownloadOpe
         }
         catch (HttpRequestException ex)
         {
-            throw InternalImageCacheException.Throw($"Unable to download file from '{uri.OriginalString}'", ex);
+            if (!StaticResourcesEndpoints.TryGetImageMirrorUri(uri, out Uri? mirrorUri))
+            {
+                throw InternalImageCacheException.Throw($"Unable to download file from '{uri.OriginalString}'", ex);
+            }
+
+            await DownloadFromMirrorAsync(httpClient, mirrorUri, baseFile, token).ConfigureAwait(false);
+        }
+        catch (InternalImageCacheException)
+        {
+            if (!StaticResourcesEndpoints.TryGetImageMirrorUri(uri, out Uri? mirrorUri))
+            {
+                throw;
+            }
+
+            await DownloadFromMirrorAsync(httpClient, mirrorUri, baseFile, token).ConfigureAwait(false);
+        }
+    }
+
+    private async ValueTask DownloadFromMirrorAsync(HttpClient httpClient, Uri mirrorUri, ValueFile baseFile, CancellationToken token)
+    {
+        try
+        {
+            await DownloadFileUsingHttpClientAsync(httpClient, mirrorUri, baseFile, token).ConfigureAwait(false);
+        }
+        catch (HttpRequestException ex)
+        {
+            throw InternalImageCacheException.Throw($"Unable to download file from '{mirrorUri.OriginalString}'", ex);
         }
     }
 
@@ -47,6 +73,12 @@ public sealed partial class ImageCacheDownloadOperation : IImageCacheDownloadOpe
 
         using HttpRequestMessage requestMessage = requestMessageBuilder.HttpRequestMessage;
         using HttpResponseMessage responseMessage = await httpClient.SendAsync(requestMessage, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        Uri? finalUri = responseMessage.RequestMessage?.RequestUri;
+        if (finalUri is not null && !string.Equals(finalUri.AbsolutePath, uri.AbsolutePath, StringComparison.OrdinalIgnoreCase))
+        {
+            throw InternalImageCacheException.Throw($"Unable to download file from '{uri.OriginalString}': redirected to '{finalUri.OriginalString}'");
+        }
+
         if (!responseMessage.IsSuccessStatusCode)
         {
             throw responseMessage.StatusCode switch

@@ -26,6 +26,8 @@ public sealed partial class ImageCache : IImageCache
 
     private readonly AsyncKeyedLock<string> downloadLocks = new();
 
+    private readonly IImageCacheDownloadOperation downloadOperation;
+
     private readonly BundledImageResources bundledImages;
 
     [GeneratedConstructor]
@@ -146,7 +148,9 @@ public sealed partial class ImageCache : IImageCache
             return bundled;
         }
 
-        throw InternalImageCacheException.Throw($"'{uri.OriginalString}': Image is not available in the local cache or bundled resources.");
+        SentrySdk.AddBreadcrumb(BreadcrumbFactory2.CreateInfo("Begin to download file", "Core.Caching.ImageCache", [("Uri", uri.ToString()), ("File", cache.DefaultFilePath)]));
+        await downloadOperation.DownloadFileAsync(uri, cache.DefaultFilePath).ConfigureAwait(false);
+        return CachedImageResource.TryRead(cache.DefaultFilePath) ?? throw InternalImageCacheException.Throw($"'{uri.OriginalString}': Image file is empty after download.");
     }
 
     private string? GetBundledFile(Uri uri)
