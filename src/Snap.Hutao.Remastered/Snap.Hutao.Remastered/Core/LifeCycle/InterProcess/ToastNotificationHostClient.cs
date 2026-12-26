@@ -1,16 +1,18 @@
 // Copyright (c) DGP Studio. All rights reserved.
 // Licensed under the MIT license.
 
-using Snap.Hutao.Remastered.Core.IO;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.Model;
 using Snap.Hutao.Remastered.Core.LifeCycle.Startup;
 using Snap.Hutao.Remastered.Core.Logging;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Runtime.InteropServices;
 using System.Security.Principal;
 using Windows.Win32;
-using Windows.Win32.System.Com;
+using Windows.Win32.Foundation;
+using Windows.Win32.Security;
+using Windows.Win32.System.Threading;
 
 namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 
@@ -18,7 +20,7 @@ namespace Snap.Hutao.Remastered.Core.LifeCycle.InterProcess;
 /// Elevated-instance side of <see cref="ToastNotificationHost"/>: starts the unelevated host
 /// on demand and sends toast payloads to it.
 /// </summary>
-internal static class ToastNotificationHostClient
+internal static partial class ToastNotificationHostClient
 {
     private const int ConnectTimeoutMilliseconds = 250;
     private const int HostStartTimeoutMilliseconds = 5000;
@@ -173,48 +175,107 @@ internal static class ToastNotificationHostClient
             return false;
         }
 
-        string shortcutPath = GetShortcutPath();
-        bool comInitialized = false;
-
+        string arguments = $"{ToastNotificationHost.CommandLineSwitch} {Environment.ProcessId} \"{PrivateNamedPipe.ActivationName}\"";
         try
         {
-            // Creating the shortcut is a COM operation; a caller that is not the UI thread may
-            // not have an apartment yet. Every result is usable: S_OK/S_FALSE initialize it, and
-            // RPC_E_CHANGED_MODE means the thread is already initialized as another apartment.
-            comInitialized = PInvoke.CoInitializeEx(COINIT.COINIT_MULTITHREADED).Value >= 0;
-
-            // Explorer does not forward extra arguments to the executable it opens, so the host
-            // arguments are baked into a temporary shortcut and Explorer opens that instead.
-            // Explorer runs with the normal user token, which the notification host needs.
-            TryDeleteShortcut(shortcutPath);
-            FileSystem.CreateLink(
-                exePath,
-                $"{ToastNotificationHost.CommandLineSwitch} {Environment.ProcessId} \"{PrivateNamedPipe.ActivationName}\"",
-                Path.Combine(AppContext.BaseDirectory, "Assets", "Logo.ico"),
-                shortcutPath);
-
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = "explorer.exe",
-                Arguments = $"\"{shortcutPath}\"",
-                UseShellExecute = true,
-            });
-            return true;
+            // The app notification API rejects elevated callers, so the host must run with the
+            // normal user token. Launch it directly instead of going through Explorer: security
+            // software flags an elevated process starting Explorer with a shortcut argument.
+            return Environment.IsPrivilegedProcess
+                ? TryStartHostWithShellToken(exePath, arguments)
+                : TryStartHostDirect(exePath, arguments);
         }
         catch (Exception ex)
         {
             SentrySdk.CaptureException(ex);
-            TryDeleteShortcut(shortcutPath);
             return false;
+        }
+    }
+
+    private static bool TryStartHostDirect(string exePath, string arguments)
+    {
+        return Process.Start(new ProcessStartInfo
+        {
+            FileName = exePath,
+            Arguments = arguments,
+            UseShellExecute = false,
+        }) is not null;
+    }
+
+    private static unsafe bool TryStartHostWithShellToken(string exePath, string arguments)
+    {
+        const uint maximumAllowed = 0x02000000;
+
+        HWND shellWindow = PInvoke.GetShellWindow();
+        if (shellWindow.IsNull)
+        {
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError("Toast host could not find the shell window", "Application"));
+            return false;
+        }
+
+        _ = PInvoke.GetWindowThreadProcessId(shellWindow, out uint explorerProcessId);
+        HANDLE explorerProcess = PInvoke.OpenProcess(PROCESS_ACCESS_RIGHTS.PROCESS_QUERY_LIMITED_INFORMATION, false, explorerProcessId);
+        if (explorerProcess.IsNull)
+        {
+            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Toast host could not open the shell process: {Marshal.GetLastPInvokeError()}", "Application"));
+            return false;
+        }
+
+        try
+        {
+            if (!PInvoke.OpenProcessToken(explorerProcess, TOKEN_ACCESS_MASK.TOKEN_DUPLICATE, out HANDLE shellToken))
+            {
+                SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Toast host could not open the shell token: {Marshal.GetLastPInvokeError()}", "Application"));
+                return false;
+            }
+
+            try
+            {
+                if (!PInvoke.DuplicateTokenEx(shellToken, (TOKEN_ACCESS_MASK)maximumAllowed, null, SECURITY_IMPERSONATION_LEVEL.SecurityImpersonation, TOKEN_TYPE.TokenPrimary, out HANDLE primaryToken))
+                {
+                    SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Toast host could not duplicate the shell token: {Marshal.GetLastPInvokeError()}", "Application"));
+                    return false;
+                }
+
+                try
+                {
+                    STARTUPINFOW startupInfo = default;
+                    startupInfo.cb = (uint)sizeof(STARTUPINFOW);
+                    string commandLine = $"\"{exePath}\" {arguments}";
+                    PROCESS_INFORMATION processInformation;
+                    fixed (char* applicationName = exePath)
+                    fixed (char* commandLinePointer = commandLine)
+                    {
+                        if (!CreateProcessWithTokenW((nint)primaryToken.Value, (uint)CREATE_PROCESS_LOGON_FLAGS.LOGON_WITH_PROFILE, applicationName, commandLinePointer, (uint)(PROCESS_CREATION_FLAGS.CREATE_UNICODE_ENVIRONMENT | PROCESS_CREATION_FLAGS.CREATE_NO_WINDOW), null, null, &startupInfo, &processInformation))
+                        {
+                            SentrySdk.AddBreadcrumb(BreadcrumbFactory.CreateError($"Toast host could not be created: {Marshal.GetLastPInvokeError()}", "Application"));
+                            return false;
+                        }
+
+                        _ = PInvoke.CloseHandle(processInformation.hThread);
+                        _ = PInvoke.CloseHandle(processInformation.hProcess);
+                        return true;
+                    }
+                }
+                finally
+                {
+                    _ = PInvoke.CloseHandle(primaryToken);
+                }
+            }
+            finally
+            {
+                _ = PInvoke.CloseHandle(shellToken);
+            }
         }
         finally
         {
-            if (comInitialized)
-            {
-                PInvoke.CoUninitialize();
-            }
+            _ = PInvoke.CloseHandle(explorerProcess);
         }
     }
+
+    [LibraryImport("advapi32.dll", EntryPoint = "CreateProcessWithTokenW", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool CreateProcessWithTokenW(nint token, uint logonFlags, char* applicationName, char* commandLine, uint creationFlags, void* environment, char* currentDirectory, void* startupInfo, void* processInformation);
 
     private static string GetShortcutPath()
     {

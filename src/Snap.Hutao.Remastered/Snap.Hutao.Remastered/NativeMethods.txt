@@ -1,12 +1,15 @@
 AdjustTokenPrivileges
 CloseHandle
 CoInitializeEx
-CoWaitForMultipleHandles
 CommandLineToArgvW
 CoUninitialize
+CoWaitForMultipleHandles
+CreateProcessWithTokenW
+DuplicateTokenEx
 GetCurrentProcess
 GetForegroundWindow
 GetProcAddress
+GetShellWindow
 GetWindowThreadProcessId
 LoadLibraryExW
 LocalFree
