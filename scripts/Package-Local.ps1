@@ -1,5 +1,5 @@
 ﻿# 胡桃工具箱（本地离线版）打包脚本
-# 生成 Inno Setup 安装程序、免安装 ZIP 与 SHA256SUMS.txt，输出到 artifacts\release。
+# 生成 Inno Setup 安装程序、免安装 ZIP 与 SHA256SUMS.txt，输出到 artifacts\release，并复制一份到仓库根目录的 dist。
 param(
     [string]$Version,
     [switch]$SkipBuild,
@@ -30,7 +30,8 @@ $exe = Join-Path $bin 'Snap.Hutao.Remastered.exe'
 if (-not (Test-Path -LiteralPath $exe)) { throw "找不到构建输出: $exe" }
 
 $artifacts = Join-Path $root 'artifacts\release'
-New-Item -ItemType Directory -Force -Path $artifacts | Out-Null
+$dist = Join-Path $root 'dist'
+New-Item -ItemType Directory -Force -Path $artifacts, $dist | Out-Null
 $produced = @()
 
 if (-not $NoPortable) {
@@ -90,3 +91,9 @@ foreach ($f in $produced) {
 $hashFile = Join-Path $artifacts 'SHA256SUMS.txt'
 [System.IO.File]::WriteAllLines($hashFile, [string[]]$lines, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "校验和: $hashFile"
+
+foreach ($f in $produced) {
+    Copy-Item -LiteralPath $f -Destination $dist -Force
+}
+Copy-Item -LiteralPath $hashFile -Destination $dist -Force
+Write-Host "安装包已复制到: $dist"
