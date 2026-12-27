@@ -24,7 +24,7 @@ powershell -ExecutionPolicy Bypass -File scripts/Deploy-Local.ps1 -Launch
 
 - 仓库：https://github.com/CeruleanCode/Snap.ContentDelivery
 - 客户端固定该仓库，按游戏版本读取 `manifest.json`，验证 ECDSA P-256 签名（内嵌公钥）以及 FullTrust / UnlockerIsland DLL 的 SHA-256 与大小后才注入；校验失败不会注入。
-- 仓库内含 `FullTrust.exe`（来源 zh8416/Snap.ContentDelivery 提交 d4dbbe89，无公开源码，见 THIRD_PARTY_NOTICES.md）与 7.3.0 UnlockerIsland DLL（zh8416 CI artifact 17685536703，源码提交 e25782b65fb492e05e143e881cb5254a5541d2ef）。
+- 仓库内含 `FullTrust.exe`（第三方分发的二进制，无公开源码，见 THIRD_PARTY_NOTICES.md）与 7.3.0 UnlockerIsland DLL（GitHub Actions 从 MIT 许可的 UnlockerIsland 源码构建）。
 
 ## 发版（打包）
 
