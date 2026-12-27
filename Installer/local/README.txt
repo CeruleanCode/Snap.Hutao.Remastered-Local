@@ -24,7 +24,7 @@
 免安装直接运行
 --------------
 不运行 Install.cmd 也可以直接双击 Snap.Hutao.Remastered.exe 使用；
-建议先解压到普通目录（不要放在 H:\mycode 等带有 Low 完整性标签的位置，
+建议先解压到普通目录（不要放在带 Low 完整性标签的目录，
 否则可能出现 SQLite Error 8: attempt to write a readonly database）。
 
 卸载

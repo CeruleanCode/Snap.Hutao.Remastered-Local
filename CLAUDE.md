@@ -64,7 +64,7 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
   [`src/Snap.Hutao.Remastered/.vsconfig`](src/Snap.Hutao.Remastered/.vsconfig)), set the app project
   as startup, select `x64`, `F5`. The Debug build deploys
   `Package.development.appxmanifest`; the built exe is also directly runnable (unpackaged) at
-  `src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/bin/x64/Debug/net11.0-windows10.0.26100.0/win-x64/Snap.Hutao.Remastered.exe`.
+  `buildings/Snap.Hutao.Remastered/x64/Debug/net11.0-windows10.0.26100.0/win-x64/Snap.Hutao.Remastered.exe`.
 - **AOT branch scope** — Plugin SDK 2.0 supports in-process native DLLs authored in C++/WinRT
   or C# Native AOT. The [developer SDK](src/Snap.Hutao.Plugin.SDK) includes the WinRT contracts,
   samples, and Visual Studio templates. The runtime C# scripting window and developer test
@@ -76,7 +76,7 @@ dotnet test src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx --filter "Fully
   IL-only**: `PublishReadyToRun` defaults to `false` in the csproj, so `dotnet build`,
   F5/MSIX deploy and the MSIX packaging optimization path do not run crossgen. Every Cake
   publish path passes `/p:PublishReadyToRun=true` explicitly (or `false` for Native AOT);
-  pass the same property to a local build when `bin` must contain R2R images.
+  pass the same property to a local build when the build output must contain R2R images.
 - **Release distribution** — Publish keeps the established Windows package Name and a
   matching signing Publisher. Publish and Alpha publish one App Installer feed per channel
   to R2. Canary builds CI artifacts. Publish also produces the signed legacy Setup EXE,
@@ -717,7 +717,7 @@ the build fails with `CS9275`); write a normal constructor in that case.
   `dev`; it verifies trigger ancestry and records the compiled source commit in the run summary.
   A feature-branch push is included even before its PR exists. `main` is the default/release branch; do not open PRs
   against `main`. `backup`/`main-backup` are archival.
-- **Ignore build output** — `bin/`, `obj/`, `TestResults/` and the stray
+- **Ignore build output** — `buildings/`, `bin/`, `obj/`, `TestResults/` and the stray
   `src/Snap.Hutao.Remastered/{Snap.Hutao.Plugin.SDK,TestPlugin}/{bin,obj}` directories are
   artifacts, not sources.
 - **Validate before proposing** — build the solution, run `dotnet test`, and smoke-test the feature
@@ -757,6 +757,7 @@ ID — do not "fix" these by documenting them as if they were intended.
 
 | Date | Change |
 |---|---|
+| 2026-12-27 | Build output moved to the repository-root `buildings/` folder (`BaseOutputPath` in `src/Snap.Hutao.Remastered/Directory.Build.props` and `src/Snap.Hutao.Plugin.SDK/Directory.Build.props`; `/buildings/` is gitignored) instead of each project's `bin/`. Cake/PowerShell scripts, docs and agent instructions use the new paths; `H:\mycode` is no longer Low integrity and `scripts/Deploy-Local.ps1` launches directly from `buildings/`. |
 | 2026-12-19 | Added game launch preset configs (#422): `launch_game_preset_config` stores named snapshots (`LaunchGamePresetConfig.SettingsJson`) mirrored after the backpack reliquary score config flow (`IsActive`, `InnerId`, repository/service CRUD and preset dialog). Presets cover only display/performance/window/platform/touch/injection settings; changing one of those launch options auto-saves the active preset (`LaunchGamePresetSettings.Subscribe`). The launch page preset combo applies a saved snapshot immediately and the gear dialog supports new/delete/apply. Added migration `20261219021228_AddLaunchGamePresetConfig` (49 migrations, 26 database entities) and regenerated the database SQL/catalog/model. |
 | 2026-12-17 | Added `UnknownMetadata` stand-ins (§5.5): `GetAvatar`/`GetWeapon`/`GetMaterial` no longer throw for ids newer than the metadata, and the direct `IdAvatarMap`/`IdWeaponMap` lookups for game or Hutao-server ids in 我的角色, wish history, 深境螺旋, 幻想真境剧诗, 养成计划 and team statistics go through them. Unknown wish items keep the id the game sends (issue #457). |
 | 2026-12-12 | The proto metadata bundle cache now expires after 21 days instead of 7 (`MetadataBundleConstants.MaxCacheAge`), so an offline client keeps a validated bundle for half a normal 42-day version cycle before it is removed and the source falls back to Git. §5.5 updated. |

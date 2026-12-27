@@ -53,7 +53,7 @@
 
 - 系统要求：Windows 10 19041 及以上 / Windows 11（x64）。程序自带 .NET 运行时，无需另装。
 - 当前安装包**未进行代码签名**，Windows SmartScreen 可能提示“未知发布者”，请核对 `SHA256SUMS.txt` 后放行。
-- 免安装包建议解压到普通目录再运行；请勿直接放在带 Low 完整性标签的目录（如 `H:\mycode`），否则可能遇到 `SQLite Error 8: attempt to write a readonly database`。
+- 免安装包建议解压到普通目录再运行；请勿直接放在带 Low 完整性标签的目录，否则可能遇到 `SQLite Error 8: attempt to write a readonly database`。
 
 ## 🗑️ 卸载
 
@@ -67,7 +67,7 @@
 - 构建环境：.NET 11 SDK、Windows x64；项目为 WinUI 3 桌面应用（`net11.0-windows10.0.26100.0`，自包含）。
 - 构建、部署与打包说明见 [LOCAL-BUILD.md](LOCAL-BUILD.md)：
   - 本地构建：`dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore`
-  - 部署到工作区之外运行：`scripts/Deploy-Local.ps1 -Launch`
+  - 构建并直接运行：`scripts/Deploy-Local.ps1 -Launch`（构建输出在仓库根目录 `buildings/`，每个项目一个子目录）
   - 打包发版：`scripts/Package-Local.ps1`，产物输出到 `artifacts/release/`，并同时复制一份到仓库根目录 `dist/`（安装程序、免安装 ZIP 与 `SHA256SUMS.txt`）。
 - 仓库结构：`src/Snap.Hutao.Remastered` 为主程序与测试工程，`src/Snap.Hutao.Plugin.SDK` 为插件 SDK，`Installer/` 为安装器与免安装包脚本，`scripts/` 为构建与发版脚本。
 

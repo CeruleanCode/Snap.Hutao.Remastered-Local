@@ -36,7 +36,7 @@ string runtimeIdentifier
 }
 string binPath
 {
-    get => System.IO.Path.Combine(repoDir, "src", "Snap.Hutao.Remastered", "Snap.Hutao.Remastered", "bin", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
+    get => System.IO.Path.Combine(repoDir, "buildings", "Snap.Hutao.Remastered", "x64", configuration, targetFramework, runtimeIdentifier, publishFolder);
 }
 string manifest
 {

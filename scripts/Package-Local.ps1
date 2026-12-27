@@ -25,7 +25,7 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) { throw "Release 构建失败（退出码 $LASTEXITCODE）" }
 }
 
-$bin = Join-Path $appDir 'bin\x64\Release\net11.0-windows10.0.26100.0\win-x64'
+$bin = Join-Path $root 'buildings\Snap.Hutao.Remastered\x64\Release\net11.0-windows10.0.26100.0\win-x64'
 $exe = Join-Path $bin 'Snap.Hutao.Remastered.exe'
 if (-not (Test-Path -LiteralPath $exe)) { throw "找不到构建输出: $exe" }
 

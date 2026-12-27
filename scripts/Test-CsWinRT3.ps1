@@ -3,7 +3,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
-$assessment = Join-Path $repository 'bin/CsWinRT3Assessment'
+$assessment = Join-Path $repository 'buildings/CsWinRT3Assessment'
 New-Item -ItemType Directory -Path $assessment -Force | Out-Null
 $overrides = Join-Path $assessment 'VersionOverride.targets'
 @'

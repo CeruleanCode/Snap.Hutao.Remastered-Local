@@ -53,7 +53,7 @@ Download the latest version from [GitHub Releases](https://github.com/CeruleanCo
 
 - Requirements: Windows 10 19041+ / Windows 11 (x64). The .NET runtime is bundled; no separate installation is needed.
 - Installers are currently **unsigned**, so Windows SmartScreen may warn about an unknown publisher; verify against `SHA256SUMS.txt` before allowing it.
-- Unzip the portable package to a normal folder before running it. Do not run it directly from a folder carrying the Low integrity label (such as `H:\mycode`), or you may hit `SQLite Error 8: attempt to write a readonly database`.
+- Unzip the portable package to a normal folder before running it. Do not run it directly from a folder carrying the Low integrity label, or you may hit `SQLite Error 8: attempt to write a readonly database`.
 
 ## 🗑️ Uninstallation
 
@@ -67,7 +67,7 @@ The user data folder `%LOCALAPPDATA%\SnapHutaoRemastered` is kept by default; if
 - Toolchain: .NET 11 SDK on Windows x64; the app is a WinUI 3 desktop application (`net11.0-windows10.0.26100.0`, self-contained).
 - See [LOCAL-BUILD.md](LOCAL-BUILD.md) (Chinese) for build, deployment and packaging details:
   - Local build: `dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore`
-  - Deploy outside the workspace before running: `scripts/Deploy-Local.ps1 -Launch`
+  - Build and run directly: `scripts/Deploy-Local.ps1 -Launch` (build output goes to `buildings/` at the repository root, one subfolder per project)
   - Package a release: `scripts/Package-Local.ps1`; output goes to `artifacts/release/` and is copied to the repository root `dist/` (installer, portable ZIP and `SHA256SUMS.txt`).
 - Repository layout: `src/Snap.Hutao.Remastered` holds the app and test projects, `src/Snap.Hutao.Plugin.SDK` the plugin SDK, `Installer/` the installer and portable scripts, and `scripts/` the build and release scripts.
 

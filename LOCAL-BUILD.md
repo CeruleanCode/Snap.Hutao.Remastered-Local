@@ -8,17 +8,15 @@
 dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore
 ```
 
-## 运行（必须部署到工作区之外）
+## 运行
 
-`H:\mycode` 带有 Windows Low 完整性标签。直接运行 `bin` 下的 exe 会得到 Low 完整性进程，无法写入默认数据目录 `%LOCALAPPDATA%\SnapHutaoRemastered\Userdata.db`（Medium），首次写库（例如通过 `hutao://launch` 快捷方式启动游戏）会报 `SQLite Error 8: 'attempt to write a readonly database'`。
-
-因此请用脚本部署后再运行：
+构建输出统一放在仓库根目录的 `buildings/`（每个项目一个子目录，已 gitignore），不会写到项目目录的 `bin/` 或工作区之外。`H:\mycode` 现为 Medium 完整性（不再是 Low），可直接运行构建产物：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/Deploy-Local.ps1 -Launch
 ```
 
-脚本会重新构建（可用 `-NoBuild` 跳过），并复制 Release 输出到 `%LOCALAPPDATA%\Programs\SnapHutaoRemastered`。从该位置启动后，程序会自动把 `hutao://` 协议和开始菜单快捷方式指向这个 Medium 完整性的 exe。
+脚本会重新构建（可用 `-NoBuild` 跳过），然后直接启动 `buildings\Snap.Hutao.Remastered\x64\Release\net11.0-windows10.0.26100.0\win-x64\Snap.Hutao.Remastered.exe`。
 
 ## Island 内容分发
 

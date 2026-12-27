@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keep every build output under the repository root buildings/ folder, one subfolder per project. -->
+    <BaseOutputPath>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'buildings', '$(MSBuildProjectName)'))</BaseOutputPath>
+  </PropertyGroup>
+</Project>

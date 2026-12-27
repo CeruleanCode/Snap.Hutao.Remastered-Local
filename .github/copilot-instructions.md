@@ -92,7 +92,7 @@ Use this order on a clean clone. Local build is recommended for rapid feedback b
    - Open src/Snap.Hutao.Remastered/Snap.Hutao.Remastered.slnx in Visual Studio.
    - Set the main project as startup, select x64, press F5. Packaged debugging will register the app locally.
    - The built exe can also be launched directly (unpackaged) from
-     src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/bin/x64/Debug/net11.0-windows10.0.26100.0/win-x64/.
+     buildings/Snap.Hutao.Remastered/x64/Debug/net11.0-windows10.0.26100.0/win-x64/.
 
 4) Package when needed
    - Use Visual Studio Publish or Package for MSIX.

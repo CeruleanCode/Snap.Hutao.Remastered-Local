@@ -9,6 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WindowsPackageType>None</WindowsPackageType>
+    <BaseOutputPath>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'buildings', '$(MSBuildProjectName)'))</BaseOutputPath>
     <HutaoArtifacts>$(MSBuildThisFileDirectory)artifacts\</HutaoArtifacts>
     <HutaoContractsWinmd>$(HutaoArtifacts)metadata\Snap.Hutao.Plugin.Contracts.winmd</HutaoContractsWinmd>
     <HutaoServicesWinmd>$(HutaoArtifacts)metadata\Snap.Hutao.Plugin.Services.winmd</HutaoServicesWinmd>
