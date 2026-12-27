@@ -9,10 +9,6 @@ public sealed class TargetNativeConfiguration
 
     public required uint AchievementCmdId { get; init; }
 
-    public required uint AvatarCmdId { get; init; }
-
-    public required uint ParentQuestCmdId { get; init; }
-
     public required uint DoCmd { get; init; }
 
     public required uint UpdateNormalProperty { get; init; }
@@ -33,17 +29,14 @@ public sealed class TargetNativeConfiguration
 
     public required uint Decompress { get; init; }
 
-    public static TargetNativeConfiguration Create(NativeConfiguration config, bool isOversea)
+    public static TargetNativeConfiguration Create(uint storeCmdId, uint achievementCmdId, MethodRva methodRva)
     {
-        MethodRva methodRva = isOversea ? config.MethodRva.Oversea : config.MethodRva.Chinese;
         uint toUInt16 = methodRva.ToUInt16 ?? methodRva.LegacyToInt32 ?? throw new InvalidOperationException("The native configuration does not provide a ToUInt16 RVA.");
 
         return new()
         {
-            StoreCmdId = config.StoreCmdId,
-            AchievementCmdId = config.AchievementCmdId,
-            AvatarCmdId = config.AvatarCmdId,
-            ParentQuestCmdId = config.ParentQuestCmdId,
+            StoreCmdId = storeCmdId,
+            AchievementCmdId = achievementCmdId,
 
             // Method RVAs
             DoCmd = methodRva.DoCmd,

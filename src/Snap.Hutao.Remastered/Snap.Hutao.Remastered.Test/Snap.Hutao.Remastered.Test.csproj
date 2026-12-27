@@ -142,6 +142,11 @@
     <Compile Include="../Snap.Hutao.Remastered/Service/Game/PathAbstraction/GamePathEntry.cs" Link="Production/GamePathEntry.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Game/AdvancedStart/AdvancedStartProgramTarget.cs" Link="Production/AdvancedStartProgramTarget.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Game/AdvancedStart/AdvancedStartProgramTargetKind.cs" Link="Production/AdvancedStartProgramTargetKind.cs" />
+    <!-- Yae metadata: source-linked protobuf reader for NativeConfig. -->
+    <Compile Include="../Snap.Hutao.Remastered/Core/Protobuf/CodedInputStreamMarshal.cs" Link="Production/Yae/CodedInputStreamMarshal.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Yae/Achievement/MethodRva.cs" Link="Production/Yae/MethodRva.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Yae/Metadata/YaeNativeLibConfig.cs" Link="Production/Yae/YaeNativeLibConfig.cs" />
+    <Compile Include="../Snap.Hutao.Remastered/Service/Yae/Metadata/YaeMetadataParser.cs" Link="Production/Yae/YaeMetadataParser.cs" />
     <!-- Metadata bundle: source-linked codec/cache/schema types. -->
     <Compile Include="../Snap.Hutao.Remastered/Service/Metadata/MetadataCategory.cs" Link="Production/Metadata/MetadataCategory.cs" />
     <Compile Include="../Snap.Hutao.Remastered/Service/Metadata/MetadataCategories.cs" Link="Production/Metadata/MetadataCategories.cs" />

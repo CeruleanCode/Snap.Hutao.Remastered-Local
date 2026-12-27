@@ -7,23 +7,21 @@ using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.Yae;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Model.InterChange.Achievement;
 using Snap.Hutao.Remastered.Model.InterChange.Inventory;
-using Snap.Hutao.Remastered.Model.Metadata;
-using Snap.Hutao.Remastered.Service.Feature;
 using Snap.Hutao.Remastered.Service.Game;
 using Snap.Hutao.Remastered.Service.Game.FileSystem;
 using Snap.Hutao.Remastered.Service.Game.Launching;
 using Snap.Hutao.Remastered.Service.Game.Launching.Context;
 using Snap.Hutao.Remastered.Service.Game.Launching.Invoker;
-using Snap.Hutao.Remastered.Service.Metadata;
 using Snap.Hutao.Remastered.Service.Notification;
 using Snap.Hutao.Remastered.Service.User;
 using Snap.Hutao.Remastered.Service.Yae.Achievement;
+using Snap.Hutao.Remastered.Service.Yae.Metadata;
 using Snap.Hutao.Remastered.Service.Yae.PlayerStore;
-using Snap.Hutao.Remastered.Service.Yae.Quest;
 using Snap.Hutao.Remastered.ViewModel.Game;
 using Snap.Hutao.Remastered.ViewModel.User;
 using System.Collections.Immutable;
 using System.Diagnostics;
+using System.IO;
 
 namespace Snap.Hutao.Remastered.Service.Yae;
 
@@ -32,8 +30,7 @@ public sealed partial class YaeService : IYaeService
 {
     private readonly IContentDialogFactory contentDialogFactory;
     private readonly IServiceProvider serviceProvider;
-    private readonly IFeatureService featureService;
-    private readonly IMetadataService metadataService;
+    private readonly IYaeMetadataService yaeMetadataService;
     private readonly IUserService userService;
     private readonly ITaskContext taskContext;
     private readonly IMessenger messenger;
@@ -63,15 +60,12 @@ public sealed partial class YaeService : IYaeService
                         Identity = GameIdentity.Create(userAndUid, viewModel.GameAccount),
                     };
 
-                    if (!TryGetGameVersion(context, out string? version, out bool isOversea))
+                    TargetNativeConfiguration? config = await TryGetTargetNativeConfigurationAsync(context).ConfigureAwait(false);
+                    if (config is null)
                     {
                         return default;
                     }
 
-                    AchievementFieldId? fieldId = await featureService.GetAchievementFieldIdAsync(version).ConfigureAwait(false);
-                    ArgumentNullException.ThrowIfNull(fieldId);
-
-                    TargetNativeConfiguration config = TargetNativeConfiguration.Create(fieldId.NativeConfig, isOversea);
                     YaeDataRequest request = new() { PacketCmdIds = [config.AchievementCmdId], PlayerPropTypes = [] };
                     await new YaeLaunchExecutionInvoker(config, receiver, request).InvokeAsync(context).ConfigureAwait(false);
 
@@ -83,7 +77,7 @@ public sealed partial class YaeService : IYaeService
                             if (data.Kind is YaeCommandKind.ResponsePacket && data.CmdId == config.AchievementCmdId)
                             {
                                 Debug.Assert(uiaf is null);
-                                uiaf = AchievementParser.Parse(data.Bytes, fieldId);
+                                uiaf = AchievementParser.Parse(data.Bytes);
                             }
                         }
                     }
@@ -121,69 +115,8 @@ public sealed partial class YaeService : IYaeService
                         Identity = GameIdentity.Create(userAndUid, viewModel.GameAccount),
                     };
 
-                    if (!TryGetGameVersion(context, out string? version, out bool isOversea))
-                    {
-                        return default;
-                    }
-
-                    AchievementFieldId? achievementFieldId = await featureService.GetAchievementFieldIdAsync(version).ConfigureAwait(false);
-                    ArgumentNullException.ThrowIfNull(achievementFieldId);
-
-                    TargetNativeConfiguration config = TargetNativeConfiguration.Create(achievementFieldId.NativeConfig, isOversea);
-                    YaeDataRequest request = new()
-                    {
-                        PacketCmdIds = [config.ParentQuestCmdId],
-                        PlayerPropTypes = [],
-                    };
-
-                    await new YaeLaunchExecutionInvoker(config, receiver, request).InvokeAsync(context).ConfigureAwait(false);
-
-                    List<ByteString> parentQuestListPackets = [];
-                    foreach (YaeData data in receiver.Array)
-                    {
-                        using (data)
-                        {
-                            if (data.Kind is YaeCommandKind.ResponsePacket && data.CmdId == config.ParentQuestCmdId)
-                            {
-                                parentQuestListPackets.Add(data.Bytes);
-                            }
-                        }
-                    }
-
-                    ImmutableArray<MainQuest> mainQuests = [];
-                    ImmutableArray<Chapter> chapters = [];
-                    try
-                    {
-                        if (await metadataService.InitializeAsync().ConfigureAwait(false))
-                        {
-                            mainQuests = await metadataService.GetMainQuestArrayAsync().ConfigureAwait(false);
-                            chapters = await metadataService.GetChapterArrayAsync().ConfigureAwait(false);
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        // Metadata only assists field discovery; parsing still works without it.
-                    }
-
-                    HashSet<uint> knownParentQuestIds = [.. mainQuests.Select(static quest => (uint)quest.Id)];
-                    HashSet<uint> knownChapterQuestIds = [];
-                    foreach (Chapter chapter in chapters)
-                    {
-                        if ((uint)chapter.BeginQuestId is not 0)
-                        {
-                            knownChapterQuestIds.Add((uint)chapter.BeginQuestId);
-                        }
-
-                        if ((uint)chapter.EndQuestId is not 0)
-                        {
-                            knownChapterQuestIds.Add((uint)chapter.EndQuestId);
-                        }
-                    }
-
-                    return QuestParser.ParseCompletedParentQuestIds(
-                        parentQuestListPackets,
-                        knownParentQuestIds,
-                        knownChapterQuestIds);
+                    // The Schicksal metadata does not provide a ParentQuestCmdId, so completed parent quest ids cannot be queried.
+                    return default;
                 }
                 catch (Exception ex)
                 {
@@ -219,15 +152,13 @@ public sealed partial class YaeService : IYaeService
                         Identity = GameIdentity.Create(userAndUid, viewModel.GameAccount),
                     };
 
-                    if (!TryGetGameVersion(context, out string? version, out bool isOversea))
+                    TargetNativeConfiguration? targetConfig = await TryGetTargetNativeConfigurationAsync(context).ConfigureAwait(false);
+                    if (targetConfig is null)
                     {
                         return default;
                     }
 
-                    AchievementFieldId? fieldId = await featureService.GetAchievementFieldIdAsync(version).ConfigureAwait(false);
-                    ArgumentNullException.ThrowIfNull(fieldId);
-
-                    config = TargetNativeConfiguration.Create(fieldId.NativeConfig, isOversea);
+                    config = targetConfig;
                     YaeDataRequest request = new() { PacketCmdIds = [config.StoreCmdId], PlayerPropTypes = YaeDataRequest.AllPlayerPropTypes };
                     await new YaeLaunchExecutionInvoker(config, receiver, request).InvokeAsync(context).ConfigureAwait(false);
                 }
@@ -295,15 +226,13 @@ public sealed partial class YaeService : IYaeService
                         Identity = GameIdentity.Create(userAndUid, viewModel.GameAccount),
                     };
 
-                    if (!TryGetGameVersion(context, out string? version, out bool isOversea))
+                    TargetNativeConfiguration? targetConfig = await TryGetTargetNativeConfigurationAsync(context).ConfigureAwait(false);
+                    if (targetConfig is null)
                     {
                         return default;
                     }
 
-                    AchievementFieldId? fieldId = await featureService.GetAchievementFieldIdAsync(version).ConfigureAwait(false);
-                    ArgumentNullException.ThrowIfNull(fieldId);
-
-                    config = TargetNativeConfiguration.Create(fieldId.NativeConfig, isOversea);
+                    config = targetConfig;
                     YaeDataRequest request = new() { PacketCmdIds = [config.StoreCmdId], PlayerPropTypes = [] };
                     await new YaeLaunchExecutionInvoker(config, receiver, request).InvokeAsync(context).ConfigureAwait(false);
                 }
@@ -356,18 +285,16 @@ public sealed partial class YaeService : IYaeService
                         Identity = GameIdentity.Create(userAndUid, viewModel.GameAccount),
                     };
 
-                    if (!TryGetGameVersion(context, out string? version, out bool isOversea))
+                    TargetNativeConfiguration? targetConfig = await TryGetTargetNativeConfigurationAsync(context).ConfigureAwait(false);
+                    if (targetConfig is null)
                     {
                         return default;
                     }
 
-                    AchievementFieldId? fieldId = await featureService.GetAchievementFieldIdAsync(version).ConfigureAwait(false);
-                    ArgumentNullException.ThrowIfNull(fieldId);
-
-                    config = TargetNativeConfiguration.Create(fieldId.NativeConfig, isOversea);
+                    config = targetConfig;
                     YaeDataRequest request = new()
                     {
-                        PacketCmdIds = [config.StoreCmdId, config.AvatarCmdId],
+                        PacketCmdIds = [config.StoreCmdId],
                         PlayerPropTypes = YaeDataRequest.AllPlayerPropTypes,
                     };
 
@@ -387,9 +314,6 @@ public sealed partial class YaeService : IYaeService
                         {
                             case YaeCommandKind.ResponsePacket when data.CmdId == config.StoreCmdId:
                                 storeBytes = data.Bytes;
-                                break;
-                            case YaeCommandKind.ResponsePacket when data.CmdId == config.AvatarCmdId:
-                                avatarDataBytes = data.Bytes;
                                 break;
                             case YaeCommandKind.ResponsePlayerProp:
                                 {
@@ -416,9 +340,9 @@ public sealed partial class YaeService : IYaeService
         }
     }
 
-    private bool TryGetGameVersion(LaunchExecutionInvocationContext context, [NotNullWhen(true)] out string? version, out bool isOversea)
+    private async ValueTask<TargetNativeConfiguration?> TryGetTargetNativeConfigurationAsync(LaunchExecutionInvocationContext context)
     {
-        const string LockTrace = $"{nameof(YaeService)}.{nameof(TryGetGameVersion)}";
+        const string LockTrace = $"{nameof(YaeService)}.{nameof(TryGetTargetNativeConfigurationAsync)}";
 
         if (context.LaunchOptions.TryGetGameFileSystem(LockTrace, out IGameFileSystem? gameFileSystem) is not GameFileSystemErrorKind.None)
         {
@@ -427,23 +351,67 @@ public sealed partial class YaeService : IYaeService
 
         if (gameFileSystem is null)
         {
-            version = default;
-            isOversea = false;
-            return false;
+            return default;
         }
 
         using (gameFileSystem)
         {
-            if (!gameFileSystem.TryGetGameVersion(out version) || string.IsNullOrEmpty(version))
+            if (!TryGetGameVersion(gameFileSystem, out _, out _))
             {
-                messenger.Send(InfoBarMessage.Error(SH.ServiceYaeGetGameVersionFailed));
-                isOversea = false;
-                return false;
+                return default;
             }
 
-            isOversea = gameFileSystem.IsExecutableOversea;
+            if (!TryGetGameExecutableHash(gameFileSystem.GameFilePath, out uint hash))
+            {
+                messenger.Send(InfoBarMessage.Error(SH.ServiceYaeGetGameVersionFailed));
+                return default;
+            }
+
+            YaeNativeLibConfig? nativeConfig = await yaeMetadataService.GetNativeLibConfigAsync().ConfigureAwait(false);
+            if (nativeConfig is null || !nativeConfig.MethodRva.TryGetValue(hash, out MethodRva? methodRva))
+            {
+                messenger.Send(InfoBarMessage.Error(SH.ServiceYaeGetGameVersionFailed));
+                return default;
+            }
+
+            return TargetNativeConfiguration.Create(nativeConfig.StoreCmdId, nativeConfig.AchievementCmdId, methodRva);
+        }
+    }
+
+    private static bool TryGetGameExecutableHash(string gameFilePath, out uint hash)
+    {
+        try
+        {
+            Span<byte> buffer = stackalloc byte[0x10000];
+            using (FileStream stream = File.OpenRead(gameFilePath))
+            {
+                if (stream.ReadAtLeast(buffer, buffer.Length, throwOnEndOfStream: false) < buffer.Length)
+                {
+                    hash = default;
+                    return false;
+                }
+            }
+
+            hash = Crc32.Compute(buffer);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            hash = default;
+            return false;
+        }
+    }
+
+    private bool TryGetGameVersion(IGameFileSystem gameFileSystem, [NotNullWhen(true)] out string? version, out bool isOversea)
+    {
+        if (!gameFileSystem.TryGetGameVersion(out version) || string.IsNullOrEmpty(version))
+        {
+            messenger.Send(InfoBarMessage.Error(SH.ServiceYaeGetGameVersionFailed));
+            isOversea = false;
+            return false;
         }
 
+        isOversea = gameFileSystem.IsExecutableOversea;
         return true;
     }
 }
