@@ -88,6 +88,11 @@ public sealed partial class ImageCacheDownloadOperation : IImageCacheDownloadOpe
             };
         }
 
+        if (StaticResourcesEndpoints.IsOfficialPlaceholderImage(uri, responseMessage))
+        {
+            throw InternalImageCacheException.Throw($"Unable to download file from '{uri.OriginalString}': placeholder image returned");
+        }
+
         if (responseMessage.Content.Headers.ContentType?.MediaType is MediaTypeNames.Application.Json or MediaTypeNames.Text.Html)
         {
             throw InternalImageCacheException.Throw($"Unexpected content type: {responseMessage.Content.Headers.ContentType}");

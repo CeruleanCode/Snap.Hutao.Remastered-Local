@@ -84,7 +84,7 @@ public sealed class ServiceRecipientNavigationViewBehavior : global::Microsoft.X
         contentFrame = AssociatedObject.Content.As<Frame>();
             contentFrame.Navigated += OnFrameNavigated;
 
-        Navigate(AssociatedObject, typeof(LaunchGamePage), NavigationExtraData.Default, true);
+        Navigate(AssociatedObject, typeof(AnnouncementPage), NavigationExtraData.Default, true);
         RefreshPluginNavigation();
         plugins?.StartAsync().SafeForget();
     }

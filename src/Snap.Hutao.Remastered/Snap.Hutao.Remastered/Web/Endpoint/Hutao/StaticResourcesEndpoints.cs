@@ -4,6 +4,8 @@
 using Snap.Hutao.Remastered.Model.Metadata;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Net.Http;
+using System.Net.Http.Headers;
 
 namespace Snap.Hutao.Remastered.Web.Endpoint.Hutao;
 
@@ -14,10 +16,13 @@ namespace Snap.Hutao.Remastered.Web.Endpoint.Hutao;
 /// </remarks>
 public static class StaticResourcesEndpoints
 {
-    private const string OfficialGameRecordRoot = "https://upload-bbs.mihoyo.com/game_record/genshin";
-    private const string OfficialGameRecordHost = "upload-bbs.mihoyo.com";
+    private const string OfficialGameRecordRoot = "https://upload-bbs.miyoushe.com/game_record/genshin";
+    private const string OfficialGameRecordHost = "upload-bbs.miyoushe.com";
     private const string OfficialGameRecordPathPrefix = "/game_record/genshin/";
     private const string MirrorRoot = "https://enka.network/ui";
+    private const string OfficialPlaceholderETag = "\"3E069931B48A7875F82C9F079E4F213E\"";
+    private const string OfficialPlaceholderContentMD5 = "PgaZMbSKeHX4LJ8Hnk8hPg==";
+    private const long OfficialPlaceholderLength = 55633;
     private const string CharacterIconDirectory = "character_icon";
     private const string CharacterSideIconDirectory = "character_side_icon";
     private const string CharacterCardIconDirectory = "character_card_icon";
@@ -60,6 +65,20 @@ public static class StaticResourcesEndpoints
 
         mirrorUri = new Uri($"{MirrorRoot}/{fileName}");
         return true;
+    }
+
+    // The official CDN answers 200 with a generic "missing picture" placeholder for unknown objects.
+    internal static bool IsOfficialPlaceholderImage(Uri uri, HttpResponseMessage responseMessage)
+    {
+        if (!uri.Host.Equals(OfficialGameRecordHost, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        HttpContentHeaders headers = responseMessage.Content.Headers;
+        bool isPlaceholderDigest = string.Equals(responseMessage.Headers.ETag?.Tag, OfficialPlaceholderETag, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(headers.ContentMD5 is { } md5 ? Convert.ToBase64String(md5) : null, OfficialPlaceholderContentMD5, StringComparison.Ordinal);
+        return headers.ContentLength == OfficialPlaceholderLength && isPlaceholderDigest;
     }
 
     private static string ResolveStaticRaw(string category, string fileName)
