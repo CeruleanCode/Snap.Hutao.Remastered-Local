@@ -1511,8 +1511,7 @@
                                     shuxcth:ControlMaterialState.IsManaged="True"
                                     Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoHeader}"
                                     IsOn="{x:Bind DataContext.LaunchOptions.HidePlayerInfo.Value, Mode=TwoWay}"
-                                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoDescription}"
-                                    Visibility="{x:Bind DataContext.IsDeveloperAndLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
+                                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameIslandHidePlayerInfoDescription}"/>
                                 <wl:LiquidGlassToggleSwitch
                                     x:Name="FastSkipTalkToggleSwitch"
                                     Grid.Row="10"
@@ -1521,8 +1520,7 @@
                                     Checked="FastSkipTalkToggleSwitch_Toggled"
                                     Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkHeader}"
                                     IsOn="{x:Bind DataContext.LaunchOptions.FastSkipTalk.Value, Mode=TwoWay}"
-                                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkDescription}"
-                                    Visibility="{x:Bind DataContext.IsDeveloperAndLoggedIn, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
+                                    ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewPageLaunchGameIslandFastSkipTalkDescription}"/>
                             </Grid>
                         </ScrollView>
                     </Grid>
