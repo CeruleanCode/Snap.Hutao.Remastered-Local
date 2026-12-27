@@ -33,7 +33,6 @@ powershell -ExecutionPolicy Bypass -File scripts/Package-Local.ps1
 - 版本号默认读取 `Package.appxmanifest` 的 `Identity Version`（当前 2.1.2.0），可用 `-Version` 覆盖。
 - 产物输出到 `artifacts\release\`（已 gitignore），并同时复制一份到仓库根目录的 `dist\`（同样已 gitignore，作为对外分发的安装包存放处）：
   - `Snap.Hutao.Remastered-<版本>-Setup.exe`：Inno Setup 安装程序（需本机有 Inno Setup 6/7 的 `ISCC.exe`；未做代码签名，安装需要管理员权限）。
-  - `Snap.Hutao.Remastered-<版本>-win-x64-portable.zip`：免安装包。解压后运行 `Install.cmd` 安装到 `%LOCALAPPDATA%\Programs\SnapHutaoRemastered`（创建快捷方式并注册 `hutao://`），或直接运行 `Snap.Hutao.Remastered.exe`。
-  - `SHA256SUMS.txt`：两个产物的 SHA-256 校验和。以上三个文件在 `artifacts\release\` 与 `dist\` 各有一份。
-- `-SkipBuild` 复用已有 Release 输出；`-NoInstaller` 只生成免安装包；`-NoPortable` 只生成安装程序。
+  - `SHA256SUMS.txt`：安装程序的 SHA-256 校验和。以上两个文件在 `artifacts\release\` 与 `dist\` 各有一份。
+- `-SkipBuild` 复用已有 Release 输出。
 - 发布到私有仓：`git tag v<版本>`、`git push origin v<版本>`，再用 `gh release create v<版本> dist\* --title "胡桃工具箱 <版本>（本地离线版）" --notes-file <说明文件>`。

@@ -48,19 +48,15 @@
 | 文件 | 说明 |
 | --- | --- |
 | `Snap.Hutao.Remastered-<版本>-Setup.exe` | Inno Setup 安装程序，安装需要管理员权限 |
-| `Snap.Hutao.Remastered-<版本>-win-x64-portable.zip` | 免安装包：解压后运行 `Install.cmd` 安装到 `%LOCALAPPDATA%\Programs\SnapHutaoRemastered`，或直接运行 `Snap.Hutao.Remastered.exe` |
 | `SHA256SUMS.txt` | 上述文件的 SHA-256 校验和 |
 
 - 系统要求：Windows 10 19041 及以上 / Windows 11（x64）。程序自带 .NET 运行时，无需另装。
 - 当前安装包**未进行代码签名**，Windows SmartScreen 可能提示“未知发布者”，请核对 `SHA256SUMS.txt` 后放行。
-- 免安装包建议解压到普通目录再运行；请勿直接放在带 Low 完整性标签的目录，否则可能遇到 `SQLite Error 8: attempt to write a readonly database`。
 
 ## 🗑️ 卸载
 
-- 安装版：前往「设置 → 应用 → 安装的应用」，找到 Snap Hutao Remastered 卸载（快捷键 `Win+X` 打开「安装的应用」）。
-- 免安装包：运行解压目录中的 `Uninstall.cmd`（或 `powershell -NoProfile -ExecutionPolicy Bypass -File .\Uninstall.ps1`）。
-
-用户数据目录 `%LOCALAPPDATA%\SnapHutaoRemastered` 默认保留；如确认不再需要，可在卸载免安装包时使用 `Uninstall.ps1 -PurgeData` 一并删除。图片缓存等数据随卸载自动删除。
+- 前往「设置 → 应用 → 安装的应用」，找到 Snap Hutao Remastered 卸载（快捷键 `Win+X` 打开「安装的应用」）。
+- 卸载时会询问是否同时删除用户数据和缓存；选择「是」将删除 `%LOCALAPPDATA%\SnapHutaoRemastered`，选择「否」则保留。
 
 ## 🛠️ 构建与本地开发
 
@@ -68,8 +64,8 @@
 - 构建、部署与打包说明见 [LOCAL-BUILD.md](LOCAL-BUILD.md)：
   - 本地构建：`dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore`
   - 构建并直接运行：`scripts/Deploy-Local.ps1 -Launch`（构建输出在仓库根目录 `buildings/`，每个项目一个子目录）
-  - 打包发版：`scripts/Package-Local.ps1`，产物输出到 `artifacts/release/`，并同时复制一份到仓库根目录 `dist/`（安装程序、免安装 ZIP 与 `SHA256SUMS.txt`）。
-- 仓库结构：`src/Snap.Hutao.Remastered` 为主程序与测试工程，`src/Snap.Hutao.Plugin.SDK` 为插件 SDK，`Installer/` 为安装器与免安装包脚本，`scripts/` 为构建与发版脚本。
+  - 打包发版：`scripts/Package-Local.ps1`，产物输出到 `artifacts/release/`，并同时复制一份到仓库根目录 `dist/`（安装程序与 `SHA256SUMS.txt`）。
+- 仓库结构：`src/Snap.Hutao.Remastered` 为主程序与测试工程，`src/Snap.Hutao.Plugin.SDK` 为插件 SDK，`Installer/` 为安装器脚本，`scripts/` 为构建与发版脚本。
 
 ## 🔌 插件开发
 
