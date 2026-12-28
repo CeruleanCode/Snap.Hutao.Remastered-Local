@@ -36,7 +36,5 @@
 说明
 ----
 - 本版本未进行代码签名，Windows SmartScreen 可能提示"未知发布者"。
-- 游戏注入功能（UnlockerIsland）由 Snap.ContentDelivery 分发，客户端会校验
-  ECDSA P-256 签名与 SHA-256 后再注入；校验失败不会注入。
-- 游戏版本 7.3 可使用注入功能；7.4 起的适配情况以 Snap.ContentDelivery 的
-  清单与更新文档为准。
+- 游戏注入相关入口默认不显示，需自行安装 unlockIsland 插件后才会开放。
+- 该插件不随安装包分发，获取方式请自行寻找。

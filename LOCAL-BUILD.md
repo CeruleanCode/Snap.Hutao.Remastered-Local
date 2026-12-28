@@ -18,11 +18,9 @@ powershell -ExecutionPolicy Bypass -File scripts/Deploy-Local.ps1 -Launch
 
 脚本会重新构建（可用 `-NoBuild` 跳过），然后直接启动 `buildings\Snap.Hutao.Remastered\x64\Release\net11.0-windows10.0.26100.0\win-x64\Snap.Hutao.Remastered.exe`。
 
-## Island 内容分发
+## 插件
 
-- 仓库：https://github.com/CeruleanCode/Snap.ContentDelivery
-- 客户端固定该仓库，按游戏版本读取 `manifest.json`，验证 ECDSA P-256 签名（内嵌公钥）以及 FullTrust / UnlockerIsland DLL 的 SHA-256 与大小后才注入；校验失败不会注入。
-- 仓库内含 `FullTrust.exe`（第三方分发的二进制，无公开源码，见 THIRD_PARTY_NOTICES.md）与 7.3.0 UnlockerIsland DLL（GitHub Actions 从 MIT 许可的 UnlockerIsland 源码构建）。
+- 游戏注入相关入口默认不显示，仅在安装 `unlockIsland` 插件后开放。该插件不随本仓库分发，获取方式请自行寻找。
 
 ## 发版（打包）
 
@@ -30,7 +28,7 @@ powershell -ExecutionPolicy Bypass -File scripts/Deploy-Local.ps1 -Launch
 powershell -ExecutionPolicy Bypass -File scripts/Package-Local.ps1
 ```
 
-- 版本号默认读取 `Package.appxmanifest` 的 `Identity Version`（当前 2.1.2.0），可用 `-Version` 覆盖。
+- 版本号默认读取 `Package.appxmanifest` 的 `Identity Version`（当前 2.1.3.0），可用 `-Version` 覆盖。
 - 产物输出到 `artifacts\release\`（已 gitignore），并同时复制一份到仓库根目录的 `dist\`（同样已 gitignore，作为对外分发的安装包存放处）：
   - `Snap.Hutao.Remastered-<版本>-Setup.exe`：Inno Setup 安装程序（需本机有 Inno Setup 6/7 的 `ISCC.exe`；未做代码签名，安装需要管理员权限）。
   - `SHA256SUMS.txt`：安装程序的 SHA-256 校验和。以上两个文件在 `artifacts\release\` 与 `dist\` 各有一份。

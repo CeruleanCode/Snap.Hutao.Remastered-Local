@@ -75,13 +75,12 @@ Plugin SDK 2.0 exposes the plugin contract through Windows Runtime interfaces an
 - [Sample plugins](src/Snap.Hutao.Plugin.SDK/samples) (C# AOT, C++ compiled, C++ Core)
 - [Project templates](src/Snap.Hutao.Plugin.SDK/templates)
 
-## 🧩 Game Content Delivery (Island)
+## 🧩 Plugin Ecosystem
 
-Game injection (UnlockerIsland) and other game content are delivered by [CeruleanCode/Snap.ContentDelivery](https://github.com/CeruleanCode/Snap.ContentDelivery):
+Some game extension features are provided as separate plugins. The `unlockIsland` plugin opens the game injection entry points; it is not distributed with this repository — find it yourself.
 
-- The client reads a per-game-version `manifest.json` from the fixed repository and verifies its ECDSA P-256 signature plus each file's SHA-256 and size before injecting; any verification failure aborts injection.
-- The current manifest targets game 7.3.0; for 7.4 and later, check that repository's manifest and updates.
-- `Snap.Hutao.Remastered.FullTrust.exe` in the manifest is a third-party binary (source and license in that repository's `THIRD_PARTY_NOTICES.md`) and is not covered by this repository's MIT license.
+- Without the plugin installed, the client neither shows nor enables any game injection entry points.
+- After installation, the plugin can be enabled and managed from the client's plugin manager.
 
 ## 🤝 Contributing & Feedback
 

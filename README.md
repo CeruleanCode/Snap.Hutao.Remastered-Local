@@ -75,13 +75,12 @@
 - [示例插件](src/Snap.Hutao.Plugin.SDK/samples)（C# AOT、C++ 编译、C++ Core）
 - [项目模板](src/Snap.Hutao.Plugin.SDK/templates)
 
-## 🧩 游戏内容分发（Island）
+## 🧩 插件生态
 
-游戏注入（UnlockerIsland）等游戏内容由 [CeruleanCode/Snap.ContentDelivery](https://github.com/CeruleanCode/Snap.ContentDelivery) 分发：
+部分游戏扩展功能通过独立插件提供。其中 `unlockIsland` 插件用于开放游戏注入相关入口，默认不随本仓库分发，获取方式请自行寻找。
 
-- 客户端从固定仓库读取按游戏版本维护的 `manifest.json`，校验 ECDSA P-256 签名及文件的 SHA-256 与大小后才注入；校验失败不会注入。
-- 当前清单面向游戏 7.3.0；7.4 及之后的适配情况以该仓库的清单与更新为准。
-- 清单中的 `Snap.Hutao.Remastered.FullTrust.exe` 为第三方二进制（来源与许可见该仓库的 `THIRD_PARTY_NOTICES.md`），不适用本仓库的 MIT 许可。
+- 未安装该插件时，客户端不会显示或启用游戏注入相关入口。
+- 安装后可在客户端的插件管理中启用与管理该插件。
 
 ## 🤝 贡献与反馈
 
