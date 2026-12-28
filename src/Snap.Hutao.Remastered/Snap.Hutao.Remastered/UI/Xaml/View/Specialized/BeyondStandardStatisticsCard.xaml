@@ -192,8 +192,7 @@
                             shuxcth:ControlMaterialState.IsManaged="True"
                             FontSize="14"
                             FontWeight="Bold"
-                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewControlStatisticsCardCombinedModeTooltip}"
-                            Visibility="{x:Bind ShowCombinedModeToggle, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                            ToolTipService.ToolTip="{shuxm:ResourceString Name=ViewControlStatisticsCardCombinedModeTooltip}">
                             <TextBlock FontSize="14" Text="&#x2605;"/>
                         </wl:LiquidGlassToggleButton>
                         <shuxc:LayoutSwitch
@@ -201,8 +200,7 @@
                             Margin="6,0,0,0"
                             Current="Grid"
                             LocalSettingKeyExtraForCurrent="{x:Bind Summary.TypeName, Mode=OneWay}"
-                            LocalSettingKeySuffixForCurrent="StatisticsCard.SummaryList"
-                            Visibility="{x:Bind DetailExpander.IsExpanded, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"/>
+                            LocalSettingKeySuffixForCurrent="StatisticsCard.SummaryList"/>
                     </StackPanel>
                 </Grid>
             </Expander.Header>

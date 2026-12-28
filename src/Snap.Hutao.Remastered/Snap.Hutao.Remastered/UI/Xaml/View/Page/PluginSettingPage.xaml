@@ -162,8 +162,7 @@
                                                                 shuxcth:ControlMaterialState.IsManaged="True"
                                                                 IsOn="{x:Bind Flag, Mode=TwoWay}"
                                                                 OffContent="{shuxm:ResourceString Name=ViewPagePluginSettingToggleOff}"
-                                                                OnContent="{shuxm:ResourceString Name=ViewPagePluginSettingToggleOn}"
-                                                                Visibility="{x:Bind FlagVisibility}"/>
+                                                                OnContent="{shuxm:ResourceString Name=ViewPagePluginSettingToggleOn}"/>
 
                                                         </StackPanel>
                                                         <!--  操作按钮  -->

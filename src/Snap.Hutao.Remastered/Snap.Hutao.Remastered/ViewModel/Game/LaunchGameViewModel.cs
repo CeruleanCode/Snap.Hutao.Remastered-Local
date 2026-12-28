@@ -27,6 +27,7 @@ using Snap.Hutao.Remastered.Service.Game.Scheme;
 using Snap.Hutao.Remastered.Service.Hutao;
 using Snap.Hutao.Remastered.Service.Navigation;
 using Snap.Hutao.Remastered.Service.Notification;
+using Snap.Hutao.Remastered.Service.Plugin;
 using Snap.Hutao.Remastered.Service.User;
 using Snap.Hutao.Remastered.UI.Input.LowLevel;
 using Snap.Hutao.Remastered.UI.Xaml.View.Dialog;
@@ -48,6 +49,7 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     private readonly IGameService gameService;
     private readonly IUserService userService;
     private readonly ITaskContext taskContext;
+    private readonly PluginService pluginService;
     private readonly IMessenger messenger;
     private readonly IFileSystemPickerInteraction fileSystemPickerInteraction;
     private readonly AdvancedStartDelayedProgramStore store;
@@ -99,6 +101,12 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     public IReadOnlyObservableProperty<bool> GamePathEntryValid { get => field ??= Property.Observe(LaunchOptions.GamePathEntry, static entry => !string.IsNullOrEmpty(entry?.Path)).WithValueChangedCallback(static (v, vm) => vm.HandleGamePathEntryChangeAsync().SafeForget(), this); }
 
     public IReadOnlyObservableProperty<bool> IsIslandConnected { get => GameLifeCycle.IsIslandConnected.AsReadOnly(); }
+
+    public bool IsIslandPluginActive
+    {
+        get => field;
+        private set => SetProperty(ref field, value);
+    }
 
     [ObservableProperty]
     public partial ImmutableArray<LaunchGamePresetConfig> PresetConfigs { get; private set; } = [];
@@ -204,6 +212,9 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
     private CancellationTokenSource? delayedSaveCts;
     protected override async ValueTask<bool> LoadOverrideAsync(CancellationToken token)
     {
+        pluginService.Changed -= OnPluginServiceChanged;
+        pluginService.Changed += OnPluginServiceChanged;
+        IsIslandPluginActive = pluginService.IsIslandInjectionAvailable;
         GameLifeCycle.ObserveGameRunningAsync(taskContext, token).SafeForget();
         AdvancedStartProgramPath = LocalSetting.Get(SettingKeys.LaunchAdvancedStartProgramPath, string.Empty);
 
@@ -229,6 +240,16 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
         Shared.ResumeLaunchExecutionAsync(this).SafeForget();
 
         return true;
+    }
+
+    protected override void UninitializeOverride()
+    {
+        pluginService.Changed -= OnPluginServiceChanged;
+    }
+
+    private void OnPluginServiceChanged()
+    {
+        taskContext.InvokeOnMainThread(() => IsIslandPluginActive = pluginService.IsIslandInjectionAvailable);
     }
 
     private async Task LoadPresetConfigsAsync()

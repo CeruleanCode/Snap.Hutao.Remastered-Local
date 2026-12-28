@@ -6,6 +6,7 @@ using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Factory.Process;
 using Snap.Hutao.Remastered.Service.Game.FileSystem;
 using Snap.Hutao.Remastered.Service.Game.Launching.Context;
+using Snap.Hutao.Remastered.Service.Plugin;
 
 namespace Snap.Hutao.Remastered.Service.Game.Launching;
 
@@ -45,7 +46,10 @@ public sealed class GameProcessFactory
         string gameFilePath = context.FileSystem.GameFilePath;
         string gameDirectory = context.FileSystem.GameDirectory;
 
-        return launchOptions.IsIslandEnabled.Value
+        bool useIsland = launchOptions.IsIslandEnabled.Value
+            && context.ServiceProvider.GetRequiredService<PluginService>().IsIslandInjectionAvailable;
+
+        return useIsland
             ? ProcessFactory.CreateUsingFullTrustSuspended(commandLine, gameFilePath, gameDirectory)
             : ProcessFactory.CreateUsingShellExecuteRunAs(commandLine, gameFilePath, gameDirectory);
     }

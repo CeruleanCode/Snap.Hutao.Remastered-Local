@@ -261,8 +261,7 @@
                         <Grid
                             Margin="0,8,0,0"
                             ColumnSpacing="12"
-                            RowSpacing="4"
-                            Visibility="{x:Bind DataContext.AgreementUseGrid, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+                            RowSpacing="4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
                                 <ColumnDefinition/>
@@ -335,67 +334,6 @@
                             </wl:LiquidGlassCheckBox>
                         </Grid>
 
-                        <!--  Vertical layout for non-Chinese locales  -->
-                        <StackPanel Margin="0,8,0,0" Visibility="{x:Bind DataContext.AgreementUseGrid, Converter={StaticResource BoolToVisibilityRevertConverter}, Mode=OneWay}">
-                            <wl:LiquidGlassCheckBox
-                                Margin="0,4,0,0"
-                                shuxcth:ControlMaterialState.IsManaged="True"
-                                IsChecked="{x:Bind DataContext.IsTermOfServiceAgreed, Mode=TwoWay}">
-                                <TextBlock>
-                                    <TextBlock.Inlines>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementTermOfService}"/>
-                                    </TextBlock.Inlines>
-                                </TextBlock>
-                            </wl:LiquidGlassCheckBox>
-
-                            <wl:LiquidGlassCheckBox
-                                Margin="0,4,0,0"
-                                shuxcth:ControlMaterialState.IsManaged="True"
-                                IsChecked="{x:Bind DataContext.IsPrivacyPolicyAgreed, Mode=TwoWay}">
-                                <TextBlock>
-                                    <TextBlock.Inlines>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementPrivacyPolicy}"/>
-                                    </TextBlock.Inlines>
-                                </TextBlock>
-                            </wl:LiquidGlassCheckBox>
-
-                            <wl:LiquidGlassCheckBox
-                                Margin="0,4,0,0"
-                                shuxcth:ControlMaterialState.IsManaged="True"
-                                IsChecked="{x:Bind DataContext.IsIssueReportAgreed, Mode=TwoWay}">
-                                <TextBlock>
-                                    <TextBlock.Inlines>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIssueReport}"/>
-                                    </TextBlock.Inlines>
-                                </TextBlock>
-                            </wl:LiquidGlassCheckBox>
-
-                            <wl:LiquidGlassCheckBox
-                                Margin="0,4,0,0"
-                                shuxcth:ControlMaterialState.IsManaged="True"
-                                IsChecked="{x:Bind DataContext.IsOpenSourceLicenseAgreed, Mode=TwoWay}">
-                                <TextBlock>
-                                    <TextBlock.Inlines>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementIHaveReadText}"/>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementOpenSourceLicense}"/>
-                                    </TextBlock.Inlines>
-                                </TextBlock>
-                            </wl:LiquidGlassCheckBox>
-
-                            <wl:LiquidGlassCheckBox
-                                Margin="0,4,0,0"
-                                shuxcth:ControlMaterialState.IsManaged="True"
-                                IsChecked="{x:Bind DataContext.IsDownStreamAgreed, Mode=TwoWay}">
-                                <TextBlock>
-                                    <TextBlock.Inlines>
-                                        <Run Text="{shuxm:ResourceString Name=ViewGuideStepAgreementDownStream}"/>
-                                    </TextBlock.Inlines>
-                                </TextBlock>
-                            </wl:LiquidGlassCheckBox>
-                        </StackPanel>
                     </StackPanel>
                 </Grid>
             </cwc:Case>

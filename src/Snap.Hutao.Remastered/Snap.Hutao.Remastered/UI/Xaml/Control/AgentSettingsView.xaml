@@ -163,7 +163,7 @@
                                 CornerRadius="0,4,4,0">
                                 <ScrollViewer MaxHeight="Infinity">
                                     <Grid Margin="16">
-                                        <StackPanel Spacing="16" Visibility="{Binding Settings.ModelProviderProfiles.CurrentItem, Converter={StaticResource ModelProviderProfileEditorVisibilityConverter}}">
+                                        <StackPanel Spacing="16">
                                             <TextBox
                                                 Header="{snuxm:ResourceString Name=UIXamlPagesSettingsPageLabelProfileName}"
                                                 IsSpellCheckEnabled="False"
@@ -266,7 +266,7 @@
                                                         </ComboBox>
                                                     </snuxc:SizeRestrictedContentControl>
                                                 </cwcont:SettingsCard>
-                                                <StackPanel Spacing="16" Visibility="{Binding Settings.ModelProviderProfiles.CurrentItem.ModelProfiles.CurrentItem, Converter={StaticResource ModelProfileEditorVisibilityConverter}}">
+                                                <StackPanel Spacing="16">
                                                     <cwcont:SettingsCard Description="{snuxm:ResourceString Name=UIXamlPagesSettingsPageDescriptionProfileModelId}" Header="{snuxm:ResourceString Name=UIXamlPagesSettingsPageLabelProfileModelId}">
                                                         <TextBox PlaceholderText="{snuxm:ResourceString Name=UIXamlPagesSettingsPagePlaceholderProfileModelId}" Text="{Binding Settings.ModelProviderProfiles.CurrentItem.ModelProfiles.CurrentItem.ModelId, Mode=TwoWay}"/>
                                                     </cwcont:SettingsCard>

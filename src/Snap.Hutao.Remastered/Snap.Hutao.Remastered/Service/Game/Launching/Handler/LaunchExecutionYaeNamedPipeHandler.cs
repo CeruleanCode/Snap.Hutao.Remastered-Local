@@ -6,6 +6,7 @@ using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Core.LifeCycle.InterProcess.Yae;
 using Snap.Hutao.Remastered.Service.Game.Island;
 using Snap.Hutao.Remastered.Service.Game.Launching.Context;
+using Snap.Hutao.Remastered.Service.Plugin;
 using Snap.Hutao.Remastered.Service.Yae.Achievement;
 using Snap.Hutao.Remastered.Win32;
 using Snap.Hutao.Remastered.Win32.Foundation;
@@ -34,7 +35,7 @@ public sealed class LaunchExecutionYaeNamedPipeHandler : AbstractLaunchExecution
             HutaoException.NotSupported(SH.ServiceGameLaunchingHandlerEmbeddedYaeClientNotElevated);
         }
 
-        if (!context.LaunchOptions.IsIslandEnabled.Value)
+        if (!context.LaunchOptions.IsIslandEnabled.Value || !context.ServiceProvider.GetRequiredService<PluginService>().IsIslandInjectionAvailable)
         {
             context.Process.Kill();
             HutaoException.NotSupported(SH.ServiceGameLaunchingHandlerEmbeddedYaeIslandNotEnabled);

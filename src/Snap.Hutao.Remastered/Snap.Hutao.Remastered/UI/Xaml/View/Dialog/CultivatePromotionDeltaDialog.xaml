@@ -108,8 +108,7 @@
                 <StackPanel
                     Grid.Column="2"
                     HorizontalAlignment="Right"
-                    Orientation="Horizontal"
-                    Visibility="{x:Bind Avatar.IsPromotionAvailable, Mode=OneWay}">
+                    Orientation="Horizontal">
                     <wl:LiquidGlassCheckBox
                         VerticalAlignment="Center"
                         shuxcth:ControlMaterialState.IsManaged="True"
@@ -173,8 +172,7 @@
                 <StackPanel
                     Grid.Column="2"
                     HorizontalAlignment="Right"
-                    Orientation="Horizontal"
-                    Visibility="{x:Bind Weapon.IsPromotionAvailable, Mode=OneWay}">
+                    Orientation="Horizontal">
                     <wl:LiquidGlassCheckBox
                         VerticalAlignment="Center"
                         shuxcth:ControlMaterialState.IsManaged="True"

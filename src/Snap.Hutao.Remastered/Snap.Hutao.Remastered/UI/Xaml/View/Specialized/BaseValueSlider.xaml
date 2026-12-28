@@ -58,7 +58,6 @@
                 <wl:LiquidGlassCheckBox
                     Margin="0,-8,0,-8"
                     VerticalAlignment="Center"
-                    Visibility="{x:Bind IsPromoteVisible, Converter={StaticResource BoolToVisibilityConverter}}"
                     shuxcth:ControlMaterialState.IsManaged="True"
                     MinWidth="0"
                     Padding="8,0,0,0"

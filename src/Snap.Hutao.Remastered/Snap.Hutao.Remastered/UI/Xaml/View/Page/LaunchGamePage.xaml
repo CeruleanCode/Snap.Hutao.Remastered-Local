@@ -469,33 +469,6 @@
                                                 </shuxc:SizeRestrictedContentControl>
                                             </StackPanel>
                                         </cwc:SettingsCard>
-                                        <!--  悬浮窗  -->
-                                        <ScrollViewer>
-                                            <cwc:SettingsExpander
-                                                shuxc:SettingsExpanderHelper.IsItemsEnabled="{x:Bind DataContext.LaunchOptions.UsingOverlay.Value, Mode=OneWay}"
-                                                Description="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayDescription}"
-                                                Header="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayHeader}"
-                                                HeaderIcon="{shuxm:FontIcon Glyph=&#xEB91;}"
-                                                IsExpanded="True">
-                                                <wl:LiquidGlassToggleSwitch
-                                                    shuxcth:ControlMaterialState.IsManaged="True"
-                                                    IsEnabled="{x:Bind shsg:LaunchOptions.IsGameRunning.Value, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
-                                                    IsOn="{x:Bind DataContext.LaunchOptions.UsingOverlay.Value, Mode=TwoWay}"/>
-                                                <cwc:SettingsExpander.Items>
-                                                    <cwc:SettingsCard
-                                                        Padding="{ThemeResource SettingsCardAlignSettingsExpanderPadding}"
-                                                        Description="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayHideDescription}"
-                                                        Header="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayHideHeader}"
-                                                        HeaderIcon="{shuxm:FontIcon Glyph=&#xED1A;}">
-                                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                                            <shuxc:SizeRestrictedContentControl VerticalAlignment="Center">
-                                                                <shuxc:HotKeyEditor SelectedKey="{x:Bind DataContext.LowLevelKeyOptions.OverlayHideKey, Mode=TwoWay}"/>
-                                                            </shuxc:SizeRestrictedContentControl>
-                                                        </StackPanel>
-                                                    </cwc:SettingsCard>
-                                                </cwc:SettingsExpander.Items>
-                                            </cwc:SettingsExpander>
-                                        </ScrollViewer>
                                     </StackPanel>
                                 </Grid>
                                 <Border
@@ -512,6 +485,34 @@
                                 </Border>
                             </Grid>
                         </Border>
+
+                        <!--  悬浮窗  -->
+                        <ScrollViewer>
+                            <cwc:SettingsExpander
+                                shuxc:SettingsExpanderHelper.IsItemsEnabled="{x:Bind DataContext.LaunchOptions.UsingOverlay.Value, Mode=OneWay}"
+                                Description="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayDescription}"
+                                Header="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayHeader}"
+                                HeaderIcon="{shuxm:FontIcon Glyph=&#xEB91;}"
+                                IsExpanded="True">
+                                <wl:LiquidGlassToggleSwitch
+                                    shuxcth:ControlMaterialState.IsManaged="True"
+                                    IsEnabled="{x:Bind shsg:LaunchOptions.IsGameRunning.Value, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"
+                                    IsOn="{x:Bind DataContext.LaunchOptions.UsingOverlay.Value, Mode=TwoWay}"/>
+                                <cwc:SettingsExpander.Items>
+                                    <cwc:SettingsCard
+                                        Padding="{ThemeResource SettingsCardAlignSettingsExpanderPadding}"
+                                        Description="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayHideDescription}"
+                                        Header="{shuxm:ResourceString Name=ViewPageLaunchGameOverlayHideHeader}"
+                                        HeaderIcon="{shuxm:FontIcon Glyph=&#xED1A;}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <shuxc:SizeRestrictedContentControl VerticalAlignment="Center">
+                                                <shuxc:HotKeyEditor SelectedKey="{x:Bind DataContext.LowLevelKeyOptions.OverlayHideKey, Mode=TwoWay}"/>
+                                            </shuxc:SizeRestrictedContentControl>
+                                        </StackPanel>
+                                    </cwc:SettingsCard>
+                                </cwc:SettingsExpander.Items>
+                            </cwc:SettingsExpander>
+                        </ScrollViewer>
 
                         <!--  账户操作  -->
                         <Border Padding="0" cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
@@ -1009,7 +1010,9 @@
                 </ScrollViewer>
             </PivotItem>
 
-            <PivotItem Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandOptionsHeader}">
+            <PivotItem
+                Visibility="{x:Bind DataContext.IsIslandPluginActive, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}"
+                Header="{shuxm:ResourceString Name=ViewPageLaunchGameIslandOptionsHeader}">
                 <Border
                     Margin="16,16,16,0"
                     Padding="0"

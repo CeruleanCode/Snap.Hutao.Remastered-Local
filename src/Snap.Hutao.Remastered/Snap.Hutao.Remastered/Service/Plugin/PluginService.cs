@@ -106,6 +106,7 @@ internal sealed partial class PluginService
     }
 
     internal bool IsActive(string id) => active.ContainsKey(id);
+    internal bool IsIslandInjectionAvailable => active.ContainsKey("unlockIsland");
     internal Task<InstalledPlugin[]> ScanAsync() => Task.Run(PluginPackageStore.Scan);
     internal IReadOnlyList<PluginNavigationItem> Navigation => active.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
         .SelectMany(x => x.Value.Session.Navigation.OrderBy(n => n.Id, StringComparer.OrdinalIgnoreCase)

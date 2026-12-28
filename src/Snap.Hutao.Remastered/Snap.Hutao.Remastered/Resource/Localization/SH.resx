@@ -4843,6 +4843,9 @@
   <data name="ViewPluginHeader" xml:space="preserve">
     <value>插件管理</value>
   </data>
+  <data name="ViewDeveloperOptionsHeader" xml:space="preserve">
+    <value>开发者选项</value>
+  </data>
   <data name="ViewPagePluginInstallButton" xml:space="preserve">
     <value>安装插件</value>
   </data>

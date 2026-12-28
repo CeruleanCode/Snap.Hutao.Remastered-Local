@@ -32,7 +32,6 @@
 
         <wl:LiquidGlassCheckBox
             VerticalAlignment="Center"
-            Visibility="{x:Bind IsBetaGameInstallEnabled}"
             shuxcth:ControlMaterialState.IsManaged="True"
             MinWidth="64"
             Content="Beta Game"

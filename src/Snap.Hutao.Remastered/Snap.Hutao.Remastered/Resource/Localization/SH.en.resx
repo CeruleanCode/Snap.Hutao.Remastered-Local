@@ -4543,6 +4543,9 @@ Space Available: {2}</value>
   <data name="ViewPluginHeader" xml:space="preserve">
     <value>Plugin</value>
   </data>
+  <data name="ViewDeveloperOptionsHeader" xml:space="preserve">
+    <value>Developer Options</value>
+  </data>
   <data name="ViewPagePluginInstallButton" xml:space="preserve">
     <value>Install Plugin</value>
   </data>

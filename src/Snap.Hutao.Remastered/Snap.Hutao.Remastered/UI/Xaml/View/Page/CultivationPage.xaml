@@ -143,8 +143,7 @@
                             <StackPanel
                                 Grid.Column="2"
                                 HorizontalAlignment="Right"
-                                Orientation="Horizontal"
-                                Visibility="{x:Bind Avatar.IsPromotionAvailable, Mode=OneWay}">
+                                Orientation="Horizontal">
                                 <wl:LiquidGlassCheckBox
                                     VerticalAlignment="Center"
                                     shuxcth:ControlMaterialState.IsManaged="True"
@@ -209,8 +208,7 @@
                             <StackPanel
                                 Grid.Column="2"
                                 HorizontalAlignment="Right"
-                                Orientation="Horizontal"
-                                Visibility="{x:Bind Weapon.IsPromotionAvailable, Mode=OneWay}">
+                                Orientation="Horizontal">
                                 <wl:LiquidGlassCheckBox
                                     VerticalAlignment="Center"
                                     shuxcth:ControlMaterialState.IsManaged="True"
@@ -767,8 +765,7 @@
                                     Command="{x:Bind ViewModel.RefreshStatisticsItemsCommand, Mode=OneWay}"
                                     Icon="{shuxm:FontIcon Glyph=&#xE8CB;}"
                                     IsChecked="{x:Bind ViewModel.IncompleteFirst, Mode=TwoWay}"
-                                    Label="{shuxm:ResourceString Name=ViewPageCultivationMaterialListIncompleteFirstLabel}"
-                                    Visibility="{x:Bind ((PivotItem)MaterialListPivot.SelectedItem).Tag, Converter={StaticResource MaterialListSelectedItemIsStatisticsViewConverter}, Mode=OneWay}"/>
+                                    Label="{shuxm:ResourceString Name=ViewPageCultivationMaterialListIncompleteFirstLabel}"/>
                                 <AppBarButton Icon="{shuxm:FontIcon Glyph=&#xE946;}" Label="{shuxm:ResourceString Name=ViewPageCultivationMaterialListResinStatisticsLabel}">
                                     <AppBarButton.Flyout>
                                         <Flyout

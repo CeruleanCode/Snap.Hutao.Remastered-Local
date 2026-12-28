@@ -5,6 +5,7 @@ using Snap.Hutao.Remastered.Core.Diagnostics;
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Service.Game.Launching.Context;
 using Snap.Hutao.Remastered.Service.Git;
+using Snap.Hutao.Remastered.Service.Plugin;
 using Snap.Hutao.Remastered.Win32.Foundation;
 
 namespace Snap.Hutao.Remastered.Service.Game.Launching.Handler;
@@ -14,7 +15,7 @@ public sealed class LaunchExecutionGameProcessStartHandler : AbstractLaunchExecu
     public override async ValueTask BeforeAsync(BeforeLaunchExecutionContext context)
     {
         // Only injection starts the game through a file from this repository.
-        if (context.LaunchOptions.IsIslandEnabled.Value)
+        if (context.LaunchOptions.IsIslandEnabled.Value && context.ServiceProvider.GetRequiredService<PluginService>().IsIslandInjectionAvailable)
         {
             (bool result, _) = await context.ServiceProvider
                 .GetRequiredService<IGitRepositoryService>()

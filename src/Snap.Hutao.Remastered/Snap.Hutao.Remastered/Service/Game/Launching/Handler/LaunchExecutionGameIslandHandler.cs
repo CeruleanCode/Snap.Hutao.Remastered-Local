@@ -4,6 +4,7 @@
 using Snap.Hutao.Remastered.Service.Game.Island;
 using Snap.Hutao.Remastered.Service.Game.Launching.Context;
 using Snap.Hutao.Remastered.Service.Notification;
+using Snap.Hutao.Remastered.Service.Plugin;
 
 namespace Snap.Hutao.Remastered.Service.Game.Launching.Handler;
 
@@ -19,7 +20,7 @@ public sealed class LaunchExecutionGameIslandHandler : AbstractLaunchExecutionHa
 
     public override ValueTask BeforeAsync(BeforeLaunchExecutionContext context)
     {
-        if (context.LaunchOptions.IsIslandEnabled.Value)
+        if (context.LaunchOptions.IsIslandEnabled.Value && context.ServiceProvider.GetRequiredService<PluginService>().IsIslandInjectionAvailable)
         {
             interop = new(resume);
             return interop.BeforeAsync(context);
@@ -30,7 +31,7 @@ public sealed class LaunchExecutionGameIslandHandler : AbstractLaunchExecutionHa
 
     public override ValueTask ExecuteAsync(LaunchExecutionContext context)
     {
-        if (!context.LaunchOptions.IsIslandEnabled.Value)
+        if (!context.LaunchOptions.IsIslandEnabled.Value || !context.ServiceProvider.GetRequiredService<PluginService>().IsIslandInjectionAvailable)
         {
             return ValueTask.CompletedTask;
         }
