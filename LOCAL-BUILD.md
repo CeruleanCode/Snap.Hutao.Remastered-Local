@@ -28,7 +28,7 @@ powershell -ExecutionPolicy Bypass -File scripts/Deploy-Local.ps1 -Launch
 powershell -ExecutionPolicy Bypass -File scripts/Package-Local.ps1
 ```
 
-- 版本号默认读取 `Package.appxmanifest` 的 `Identity Version`（当前 2.1.3.0），可用 `-Version` 覆盖。
+- 版本号默认读取 `Package.appxmanifest` 的 `Identity Version`（当前 2.1.4.0），可用 `-Version` 覆盖。
 - 产物输出到 `artifacts\release\`（已 gitignore），并同时复制一份到仓库根目录的 `dist\`（同样已 gitignore，作为对外分发的安装包存放处）：
   - `Snap.Hutao.Remastered-<版本>-Setup.exe`：Inno Setup 安装程序（需本机有 Inno Setup 6/7 的 `ISCC.exe`；未做代码签名，安装需要管理员权限）。
   - `SHA256SUMS.txt`：安装程序的 SHA-256 校验和。以上两个文件在 `artifacts\release\` 与 `dist\` 各有一份。
