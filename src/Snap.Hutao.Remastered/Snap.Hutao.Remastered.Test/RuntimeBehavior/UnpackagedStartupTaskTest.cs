@@ -1,5 +1,5 @@
 using Snap.Hutao.Remastered.Core.Shell;
-using System.Diagnostics;
+using System.ComponentModel;
 using System.IO;
 using System.Xml.Linq;
 
@@ -28,8 +28,20 @@ public sealed class UnpackagedStartupTaskTest
         Assert.AreEqual(Executable, root.Descendants(TaskNamespace + "Command").Single().Value);
         Assert.AreEqual(Path.GetDirectoryName(Executable), root.Descendants(TaskNamespace + "WorkingDirectory").Single().Value);
         Assert.AreEqual("PT0S", root.Descendants(TaskNamespace + "ExecutionTimeLimit").Single().Value);
+        Assert.AreEqual("true", root.Element(TaskNamespace + "Settings")?.Element(TaskNamespace + "Enabled")?.Value);
+        Assert.AreEqual("true", root.Descendants(TaskNamespace + "LogonTrigger").Single().Element(TaskNamespace + "Enabled")?.Value);
         Assert.AreEqual("IgnoreNew", root.Descendants(TaskNamespace + "MultipleInstancesPolicy").Single().Value);
         Assert.IsFalse(root.Descendants(TaskNamespace + "Arguments").Any());
+    }
+
+    [TestMethod]
+    public void SettingsFollowTheTaskSchemaOrderAcceptedByTheComApi()
+    {
+        XDocument definition = UnpackagedStartupTask.CreateDefinition(UserSid, Executable, false);
+        XElement settings = definition.Root?.Element(TaskNamespace + "Settings") ?? throw new InvalidOperationException();
+        CollectionAssert.AreEqual(
+            new[] { "MultipleInstancesPolicy", "DisallowStartIfOnBatteries", "StopIfGoingOnBatteries", "ExecutionTimeLimit", "Enabled" },
+            settings.Elements().Select(element => element.Name.LocalName).ToArray());
     }
 
     [TestMethod]
@@ -56,46 +68,38 @@ public sealed class UnpackagedStartupTaskTest
     }
 
     [TestMethod]
-    public void RegistrationUsesARealXmlFileAndRemovesItOnSuccess()
+    public void RegistrationPassesTheDefinitionXmlDirectlyToTheRegistrar()
     {
-        string? temporaryPath = null;
-        UnpackagedStartupTask.Register(TaskName, UserSid, Executable, true, (taskName, xmlPath) =>
+        string? receivedTaskName = null;
+        string? receivedXml = null;
+        UnpackagedStartupTask.Register(TaskName, UserSid, Executable, true, (taskName, definitionXml) =>
         {
-            temporaryPath = xmlPath;
-            Assert.AreEqual(TaskName, taskName);
-            Assert.IsTrue(File.Exists(xmlPath));
-            XDocument definition = XDocument.Load(xmlPath);
-            Assert.AreEqual(Executable, definition.Descendants(TaskNamespace + "Command").Single().Value);
+            receivedTaskName = taskName;
+            receivedXml = definitionXml;
         });
-        Assert.IsNotNull(temporaryPath);
-        Assert.IsFalse(File.Exists(temporaryPath));
+        Assert.AreEqual(TaskName, receivedTaskName);
+        Assert.IsNotNull(receivedXml);
+        XDocument definition = XDocument.Parse(receivedXml);
+        Assert.AreEqual("HighestAvailable", definition.Descendants(TaskNamespace + "RunLevel").Single().Value);
+        Assert.AreEqual(Executable, definition.Descendants(TaskNamespace + "Command").Single().Value);
     }
 
     [TestMethod]
-    public void RegistrationFailureIsPropagatedAndTheTemporaryFileIsRemoved()
+    public void RegistrationFailureIsPropagated()
     {
-        string? temporaryPath = null;
         Win32Exception denied = new(5);
         Win32Exception actual = Assert.ThrowsExactly<Win32Exception>(() =>
-            UnpackagedStartupTask.Register(TaskName, UserSid, Executable, false, (_, xmlPath) =>
-            {
-                temporaryPath = xmlPath;
-                throw denied;
-            }));
+            UnpackagedStartupTask.Register(TaskName, UserSid, Executable, false, (_, _) => throw denied));
         Assert.AreSame(denied, actual);
-        Assert.IsNotNull(temporaryPath);
-        Assert.IsFalse(File.Exists(temporaryPath));
     }
 
     [TestMethod]
-    public void RegistrationUpdatesAnExistingTaskWithoutShellInterpolationOrPasswords()
+    public void TaskNamesAreSplitIntoFolderAndLeaf()
     {
-        const string XmlPath = @"C:\Temp\Task Definition.xml";
-        ProcessStartInfo info = UnpackagedStartupTask.CreateRegistrationStartInfo(TaskName, XmlPath);
-        Assert.AreEqual("schtasks.exe", Path.GetFileName(info.FileName));
-        CollectionAssert.AreEqual(new[] { "/Create", "/TN", TaskName, "/XML", XmlPath, "/F", "/HRESULT" }, info.ArgumentList.ToArray());
-        Assert.IsFalse(info.UseShellExecute);
-        Assert.IsTrue(info.CreateNoWindow);
-        Assert.IsTrue(info.RedirectStandardError);
+        Assert.AreEqual(("Hutao", "Autorun for Test User"), UnpackagedStartupTask.SplitTaskName(TaskName));
+        Assert.AreEqual((string.Empty, "Autorun for Test User"), UnpackagedStartupTask.SplitTaskName("Autorun for Test User"));
+        Assert.AreEqual((string.Empty, "Autorun"), UnpackagedStartupTask.SplitTaskName(@"\Autorun"));
+        Assert.ThrowsExactly<ArgumentException>(() => UnpackagedStartupTask.SplitTaskName(@"\Hutao\"));
+        Assert.ThrowsExactly<ArgumentException>(() => UnpackagedStartupTask.SplitTaskName(" "));
     }
 }
