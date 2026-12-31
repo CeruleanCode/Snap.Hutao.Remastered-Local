@@ -6358,7 +6358,13 @@ Ordinary launch does not require Island support. Compatibility is checked separa
     <value>Trust third-party plugins</value>
   </data>
   <data name="ViewPagePluginTrustThirdPartyDescription" xml:space="preserve">
-    <value>Allow third-party plugins to load and enable automatically with the app and skip trust confirmations when installing, enabling, or updating them. Official plugins do not need this setting.</value>
+    <value>Skip trust confirmations when installing, enabling, or updating third-party plugins. When "Auto-load plugins on startup" is also on, trusted third-party plugins load with the app as well. Official plugins do not need this setting.</value>
+  </data>
+  <data name="ViewPagePluginAutoLoadOnStartupHeader" xml:space="preserve">
+    <value>Auto-load plugins on startup</value>
+  </data>
+  <data name="ViewPagePluginAutoLoadOnStartupDescription" xml:space="preserve">
+    <value>When on, enabled plugins load automatically when the app starts: official plugins once their package hash is approved, and third-party plugins only when "Trust third-party plugins" is also on. Off by default; when off, enable plugins manually in Plugin Management. Takes effect on next launch.</value>
   </data>
   <data name="ViewPageTestSectionWebView" xml:space="preserve">
     <value>WebView</value>

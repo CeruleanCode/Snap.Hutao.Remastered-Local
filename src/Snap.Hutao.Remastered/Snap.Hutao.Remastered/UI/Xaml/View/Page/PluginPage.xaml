@@ -312,19 +312,31 @@
                     Message="{x:Bind DataContext.StatusMessage, Mode=OneWay}"
                     Severity="{x:Bind DataContext.StatusSeverity, Mode=OneWay}"/>
 
-                <!--  信任第三方插件  -->
+                <!--  插件加载设置  -->
                 <Border
                     Grid.Row="2"
                     Margin="0,0,0,16"
                     cw:Effects.Shadow="{ThemeResource CompatCardShadow}">
                     <Border Style="{ThemeResource AcrylicBorderCardStyle}">
-                        <cwc:SettingsCard
-                            Description="{shuxm:ResourceString Name=ViewPagePluginTrustThirdPartyDescription}"
-                            Header="{shuxm:ResourceString Name=ViewPagePluginTrustThirdPartyHeader}">
-                            <ToggleSwitch
-                                MinWidth="0"
-                                IsOn="{x:Bind DataContext.TrustThirdPartyPlugins, Mode=TwoWay}"/>
-                        </cwc:SettingsCard>
+                        <StackPanel Spacing="{ThemeResource SettingsCardSpacing}">
+                            <!--  启动自动加载插件  -->
+                            <cwc:SettingsCard
+                                Description="{shuxm:ResourceString Name=ViewPagePluginAutoLoadOnStartupDescription}"
+                                Header="{shuxm:ResourceString Name=ViewPagePluginAutoLoadOnStartupHeader}">
+                                <ToggleSwitch
+                                    MinWidth="0"
+                                    IsOn="{x:Bind DataContext.AutoLoadPluginsOnStartup, Mode=TwoWay}"/>
+                            </cwc:SettingsCard>
+
+                            <!--  信任第三方插件  -->
+                            <cwc:SettingsCard
+                                Description="{shuxm:ResourceString Name=ViewPagePluginTrustThirdPartyDescription}"
+                                Header="{shuxm:ResourceString Name=ViewPagePluginTrustThirdPartyHeader}">
+                                <ToggleSwitch
+                                    MinWidth="0"
+                                    IsOn="{x:Bind DataContext.TrustThirdPartyPlugins, Mode=TwoWay}"/>
+                            </cwc:SettingsCard>
+                        </StackPanel>
                     </Border>
                 </Border>
 

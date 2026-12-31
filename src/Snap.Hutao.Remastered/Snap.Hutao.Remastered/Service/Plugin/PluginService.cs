@@ -182,6 +182,8 @@ internal sealed partial class PluginService
         {
             EnsureStore();
             if (recovery || Environment.IsPrivilegedProcess) return;
+            // Both official and third-party plugins load at startup only when the user opts in.
+            if (!LocalSetting.Get(SettingKeys.PluginAutoLoadOnStartup, false)) return;
             bool trustThirdParty = LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false);
             foreach (InstalledPlugin item in await ScanAsync())
             {

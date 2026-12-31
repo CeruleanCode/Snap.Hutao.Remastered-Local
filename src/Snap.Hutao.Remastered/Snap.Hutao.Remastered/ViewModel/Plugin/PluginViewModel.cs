@@ -53,6 +53,21 @@ public sealed partial class PluginViewModel : Abstraction.ViewModel
     [ObservableProperty]
     public partial InfoBarSeverity StatusSeverity { get; set; }
 
+    public bool AutoLoadPluginsOnStartup
+    {
+        get => LocalSetting.Get(SettingKeys.PluginAutoLoadOnStartup, false);
+        set
+        {
+            if (LocalSetting.Get(SettingKeys.PluginAutoLoadOnStartup, false) == value)
+            {
+                return;
+            }
+
+            LocalSetting.Set(SettingKeys.PluginAutoLoadOnStartup, value);
+            OnPropertyChanged();
+        }
+    }
+
     public bool TrustThirdPartyPlugins
     {
         get => LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false);

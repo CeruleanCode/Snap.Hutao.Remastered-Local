@@ -6856,7 +6856,13 @@
     <value>信任第三方插件</value>
   </data>
   <data name="ViewPagePluginTrustThirdPartyDescription" xml:space="preserve">
-    <value>允许第三方插件随应用自动加载并启用，且安装、启用或更新时不再弹出信任确认。官方插件无需此设置。</value>
+    <value>允许第三方插件跳过安装、启用或更新时的信任确认；同时开启「启动自动加载插件」时，已信任的第三方插件也会随应用启动自动加载。官方插件无需此设置。</value>
+  </data>
+  <data name="ViewPagePluginAutoLoadOnStartupHeader" xml:space="preserve">
+    <value>启动自动加载插件</value>
+  </data>
+  <data name="ViewPagePluginAutoLoadOnStartupDescription" xml:space="preserve">
+    <value>开启后，应用启动时会自动加载已启用的插件：官方插件在包哈希已获批准时自动加载，第三方插件还需开启「信任第三方插件」。默认关闭，关闭时需在插件管理中手动启用。修改后在下次启动时生效。</value>
   </data>
   <data name="ViewPageTestSectionWebView" xml:space="preserve">
     <value>网页视图</value>
