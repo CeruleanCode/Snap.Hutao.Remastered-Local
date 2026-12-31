@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Snap.Hutao.Plugin.Packaging;
+using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Core.ExceptionService;
 using Snap.Hutao.Remastered.Factory.ContentDialog;
 using Snap.Hutao.Remastered.Factory.Picker;
@@ -51,6 +52,21 @@ public sealed partial class PluginViewModel : Abstraction.ViewModel
 
     [ObservableProperty]
     public partial InfoBarSeverity StatusSeverity { get; set; }
+
+    public bool TrustThirdPartyPlugins
+    {
+        get => LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false);
+        set
+        {
+            if (LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false) == value)
+            {
+                return;
+            }
+
+            LocalSetting.Set(SettingKeys.PluginTrustThirdPartyPlugins, value);
+            OnPropertyChanged();
+        }
+    }
 
     internal void AttachRoot(XamlRoot root) => pluginService.AttachRoot(root);
 
@@ -212,6 +228,7 @@ public sealed partial class PluginViewModel : Abstraction.ViewModel
 
     private async Task<bool> ConfirmTrustAsync(PluginManifest manifest, string hash)
     {
+        if (manifest.Official || TrustThirdPartyPlugins) return true;
         string content = $"{manifest.Name} ({manifest.Id}) {manifest.Version}\nSHA256: {hash}\n{string.Join(", ", manifest.Capabilities.Order(StringComparer.Ordinal))}\n\n{SH.ViewPagePluginTrustWarning}";
         if (Environment.IsPrivilegedProcess) content += "\n" + SH.ViewPagePluginElevatedWarning;
         if (manifest.GameLibraries.Count > 0)

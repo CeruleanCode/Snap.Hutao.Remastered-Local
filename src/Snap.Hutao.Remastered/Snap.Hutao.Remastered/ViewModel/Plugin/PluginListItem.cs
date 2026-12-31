@@ -16,6 +16,7 @@ public sealed class PluginListItem
         Description = entry.IsLegacy ? SH.ViewPagePluginLegacyDescription : entry.Manifest?.Description ?? string.Empty;
         Version = entry.Manifest?.Version.ToString() ?? string.Empty;
         Author = entry.Manifest is { } manifest ? string.Join(", ", manifest.Author) : string.Empty;
+        IsOfficial = entry.Manifest?.Official ?? false;
         Icon = icon;
         IsEnabled = enabled;
         CanChangePackage = !entry.Conflict;
@@ -49,11 +50,13 @@ public sealed class PluginListItem
     public string Description { get; }
     public string Version { get; }
     public string Author { get; }
+    public bool IsOfficial { get; }
     public string Status { get; }
     public string Details { get; }
     public BitmapImage? Icon { get; }
     public Visibility IconVisibility => Icon is null ? Visibility.Collapsed : Visibility.Visible;
     public Visibility PlaceholderVisibility => Icon is null ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility OfficialVisibility => IsOfficial ? Visibility.Visible : Visibility.Collapsed;
     public Visibility EnableVisibility => IsEnabled ? Visibility.Collapsed : Visibility.Visible;
     public Visibility DisableVisibility => IsEnabled ? Visibility.Visible : Visibility.Collapsed;
     public bool IsEnabled { get; }

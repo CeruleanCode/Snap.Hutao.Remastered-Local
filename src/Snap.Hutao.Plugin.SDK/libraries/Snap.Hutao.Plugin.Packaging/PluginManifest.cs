@@ -4,7 +4,7 @@ namespace Snap.Hutao.Plugin.Packaging;
 
 public sealed record PluginManifest(string Id, string Name, Version Version, IReadOnlyList<string> Author, string Description,
     string? IconPath, Version MinHostVersion, uint AbiMajor, uint MinMinor, string Entry, string UiMode,
-    IReadOnlySet<string> Capabilities, IReadOnlyDictionary<string, string> Files, string? MetadataProvider = null)
+    IReadOnlySet<string> Capabilities, IReadOnlyDictionary<string, string> Files, string? MetadataProvider = null, bool Official = false)
 {
     private static readonly HashSet<string> KnownCapabilities = new(StringComparer.Ordinal)
         { "settings", "notifications", "navigation", "commands", "dialogs", "xaml", "game-libraries", "game-path" };
@@ -78,6 +78,13 @@ public sealed record PluginManifest(string Id, string Name, Version Version, IRe
         }
         if (capabilities.Contains("game-libraries") != (gameLibraries.Count != 0))
             throw new InvalidDataException("game-libraries capability requires a nonempty gameLibraries list, and vice versa.");
+        bool official = false;
+        if (root.TryGetProperty("official", out JsonElement officialElement))
+        {
+            if (officialElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False))
+                throw new InvalidDataException("official must be a boolean.");
+            official = officialElement.GetBoolean();
+        }
         string? icon = root.TryGetProperty("iconPath", out var iconElement) ? iconElement.GetString() : null;
         if (icon is not null) PackagePaths.ValidateRelativePath(icon);
         Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
@@ -102,7 +109,7 @@ public sealed record PluginManifest(string Id, string Name, Version Version, IRe
             if (files.Count is < 1 or > 4095 || !files.ContainsKey(entry) || (icon is not null && !files.ContainsKey(icon)))
                 throw new InvalidDataException("Manifest entry/icon is missing.");
         }
-        return new(id, name, pluginVersion, authors, description, icon, minimum, major, minor, entry, mode, capabilities, files, provider) { GameLibraries = gameLibraries.AsReadOnly() };
+        return new(id, name, pluginVersion, authors, description, icon, minimum, major, minor, entry, mode, capabilities, files, provider, official) { GameLibraries = gameLibraries.AsReadOnly() };
     }
 
     private static void ValidateSchema(JsonElement root)

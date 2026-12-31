@@ -206,6 +206,9 @@ public static class SettingKeys
     // Auto Sign-In
     public const string AutoSignInEnabled                       = "Snap::Hutao::SignIn::AutoSignIn::Enabled";
 
+    // Plugin
+    public const string PluginTrustThirdPartyPlugins                  = "Snap::Hutao::Plugin::TrustThirdPartyPlugins";
+
     // Metadata
     public const string MetadataSource                          = "Snap::Hutao::Metadata::Source";
     

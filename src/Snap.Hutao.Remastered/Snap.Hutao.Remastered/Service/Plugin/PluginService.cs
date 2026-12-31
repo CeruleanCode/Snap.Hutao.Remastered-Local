@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Snap.Hutao.Plugin.Contracts;
 using Snap.Hutao.Plugin.Packaging;
 using Snap.Hutao.Remastered.Core;
+using Snap.Hutao.Remastered.Core.Setting;
 using Snap.Hutao.Remastered.Service.Notification;
 using Snap.Hutao.Remastered.Service.Game;
 using System.IO;
@@ -97,6 +98,7 @@ internal sealed partial class PluginService
 
     private void RaiseChanged()
     {
+        ResetIslandOptionIfUnavailable();
         if (Changed is not { } changed) return;
         foreach (Action handler in changed.GetInvocationList().Cast<Action>())
         {
@@ -105,8 +107,24 @@ internal sealed partial class PluginService
         }
     }
 
+    private void ResetIslandOptionIfUnavailable()
+    {
+        if (IsIslandInjectionAvailable) return;
+        try
+        {
+            LaunchOptions options = serviceProvider.GetRequiredService<LaunchOptions>();
+            if (options.IsIslandEnabled.Value) options.IsIslandEnabled.Value = false;
+        }
+        catch (Exception error)
+        {
+            Log(NotificationKind.Warning, "Island option reset skipped: " + error.Message);
+        }
+    }
+
     internal bool IsActive(string id) => active.ContainsKey(id);
-    internal bool IsIslandInjectionAvailable => active.ContainsKey("unlockIsland");
+    internal bool IsIslandInjectionAvailable => active.ContainsKey("unlockIsland")
+        && workspaces.TryGetValue("unlockIsland", out Workspace? workspace)
+        && workspace.Manifest.Official;
     internal Task<InstalledPlugin[]> ScanAsync() => Task.Run(PluginPackageStore.Scan);
     internal IReadOnlyList<PluginNavigationItem> Navigation => active.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
         .SelectMany(x => x.Value.Session.Navigation.OrderBy(n => n.Id, StringComparer.OrdinalIgnoreCase)
@@ -164,6 +182,7 @@ internal sealed partial class PluginService
         {
             EnsureStore();
             if (recovery || Environment.IsPrivilegedProcess) return;
+            bool trustThirdParty = LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false);
             foreach (InstalledPlugin item in await ScanAsync())
             {
                 if (!item.Enabled || item.Error is not null || item.Hash is null) continue;
@@ -171,7 +190,16 @@ internal sealed partial class PluginService
                 {
                     PluginDiskState state = PluginPackageStore.ReadState(item.Id);
                     if (state.PendingHash is not null) continue; // Explicit review/commit after restart.
-                    if (string.Equals(state.ApprovedHash, item.Hash, StringComparison.OrdinalIgnoreCase))
+                    bool approved = string.Equals(state.ApprovedHash, item.Hash, StringComparison.OrdinalIgnoreCase);
+                    if (item.Manifest is { Official: true })
+                    {
+                        if (approved) await EnableAsync(item.Id, item.Hash);
+                        continue;
+                    }
+
+                    // Third-party packages never auto-load unless the user enabled third-party trust.
+                    // A package whose hash changed after approval still needs manual re-approval.
+                    if (trustThirdParty && (state.ApprovedHash is null || approved))
                         await EnableAsync(item.Id, item.Hash);
                 }
                 catch (Exception error) { Log(NotificationKind.Error, item.Id + ": " + error); }

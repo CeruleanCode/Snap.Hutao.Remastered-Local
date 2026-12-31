@@ -215,6 +215,10 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
         pluginService.Changed -= OnPluginServiceChanged;
         pluginService.Changed += OnPluginServiceChanged;
         IsIslandPluginActive = pluginService.IsIslandInjectionAvailable;
+        if (!IsIslandPluginActive)
+        {
+            LaunchOptions.IsIslandEnabled.Value = false;
+        }
         GameLifeCycle.ObserveGameRunningAsync(taskContext, token).SafeForget();
         AdvancedStartProgramPath = LocalSetting.Get(SettingKeys.LaunchAdvancedStartProgramPath, string.Empty);
 
@@ -249,7 +253,14 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
 
     private void OnPluginServiceChanged()
     {
-        taskContext.InvokeOnMainThread(() => IsIslandPluginActive = pluginService.IsIslandInjectionAvailable);
+        taskContext.InvokeOnMainThread(() =>
+        {
+            IsIslandPluginActive = pluginService.IsIslandInjectionAvailable;
+            if (!IsIslandPluginActive)
+            {
+                LaunchOptions.IsIslandEnabled.Value = false;
+            }
+        });
     }
 
     private async Task LoadPresetConfigsAsync()
@@ -328,6 +339,10 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
             try
             {
                 settings.ApplyTo(LaunchOptions);
+                if (!IsIslandPluginActive)
+                {
+                    LaunchOptions.IsIslandEnabled.Value = false;
+                }
             }
             finally
             {
@@ -382,6 +397,10 @@ public sealed partial class LaunchGameViewModel : Abstraction.ViewModel, IViewMo
             try
             {
                 settings.ApplyTo(LaunchOptions);
+                if (!IsIslandPluginActive)
+                {
+                    LaunchOptions.IsIslandEnabled.Value = false;
+                }
             }
             finally
             {

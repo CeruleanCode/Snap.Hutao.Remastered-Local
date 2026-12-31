@@ -4430,7 +4430,7 @@
     <value>执行</value>
   </data>
   <data name="ViewPageTestSpeedGraphWindowHeader" xml:space="preserve">
-    <value>SpeedGraph Test Window</value>
+    <value>速度图表测试窗口</value>
   </data>
   <data name="ViewWindowScriptingTitle" xml:space="preserve">
     <value>执行调试脚本</value>
@@ -6848,5 +6848,251 @@
   </data>
   <data name="ViewPagePluginSettingInvalidInteger" xml:space="preserve">
     <value>请输入有效的 32 位整数。</value>
+  </data>
+  <data name="ViewPagePluginOfficialBadge" xml:space="preserve">
+    <value>官方</value>
+  </data>
+  <data name="ViewPagePluginTrustThirdPartyHeader" xml:space="preserve">
+    <value>信任第三方插件</value>
+  </data>
+  <data name="ViewPagePluginTrustThirdPartyDescription" xml:space="preserve">
+    <value>允许第三方插件随应用自动加载并启用，且安装、启用或更新时不再弹出信任确认。官方插件无需此设置。</value>
+  </data>
+  <data name="ViewPageTestSectionWebView" xml:space="preserve">
+    <value>网页视图</value>
+  </data>
+  <data name="ViewPageTestSectionState" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="ViewPageTestSectionConditionOverride" xml:space="preserve">
+    <value>条件覆盖</value>
+  </data>
+  <data name="ViewPageTestSectionHutaoCloud" xml:space="preserve">
+    <value>胡桃云</value>
+  </data>
+  <data name="ViewPageTestSectionMetadata" xml:space="preserve">
+    <value>元数据</value>
+  </data>
+  <data name="ViewPageTestSectionTesting" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="ViewPageTestSectionGamePackage" xml:space="preserve">
+    <value>游戏安装包</value>
+  </data>
+  <data name="ViewPageTestWebViewAdoptCalculator" xml:space="preserve">
+    <value>养成计算器</value>
+  </data>
+  <data name="ViewPageTestWebViewCommunityGameRecord" xml:space="preserve">
+    <value>社区战绩</value>
+  </data>
+  <data name="ViewPageTestWebViewSignInReward" xml:space="preserve">
+    <value>签到奖励</value>
+  </data>
+  <data name="ViewPageTestResetGuideStateHeader" xml:space="preserve">
+    <value>重置引导状态</value>
+  </data>
+  <data name="ViewPageTestResetGuideStateButton" xml:space="preserve">
+    <value>重置（无需重启）</value>
+  </data>
+  <data name="ViewPageTestResizeMainWindowHeader" xml:space="preserve">
+    <value>调整主窗口大小</value>
+  </data>
+  <data name="ViewPageTestResetMainWindowButton" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="ViewPageTestOverrideElevationRequirementHeader" xml:space="preserve">
+    <value>忽略管理员权限要求</value>
+  </data>
+  <data name="ViewPageTestOverrideUpdateVersionComparisonHeader" xml:space="preserve">
+    <value>忽略更新版本比较</value>
+  </data>
+  <data name="ViewPageTestForceShowUpdateDialogHeader" xml:space="preserve">
+    <value>强制显示更新对话框</value>
+  </data>
+  <data name="ViewPageTestForceShowUpdateDialogDescription" xml:space="preserve">
+    <value>无需实际存在新版本即可显示更新对话框</value>
+  </data>
+  <data name="ViewPageTestOverridePackageConvertDirectoryPermissionsHeader" xml:space="preserve">
+    <value>忽略安装包转换目录权限要求</value>
+  </data>
+  <data name="ViewPageTestOverrideHardDriveTypeHeader" xml:space="preserve">
+    <value>覆盖硬盘类型</value>
+  </data>
+  <data name="ViewPageTestHardDriveTypeHdd" xml:space="preserve">
+    <value>机械硬盘</value>
+  </data>
+  <data name="ViewPageTestHardDriveTypeSsd" xml:space="preserve">
+    <value>固态硬盘</value>
+  </data>
+  <data name="ViewPageTestAlwaysFirstRunAfterUpdateHeader" xml:space="preserve">
+    <value>更新后始终视为首次运行</value>
+  </data>
+  <data name="ViewPageTestPreviewAlphaUpdateWindowHeader" xml:space="preserve">
+    <value>预览更新内容窗口</value>
+  </data>
+  <data name="ViewPageTestPreviewAlphaUpdateWindowDescription" xml:space="preserve">
+    <value>预览当前已安装版本的更新记录</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointHeader" xml:space="preserve">
+    <value>测试版通用 API 端点</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointOversea" xml:space="preserve">
+    <value>海外端点</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointChina" xml:space="preserve">
+    <value>国服端点</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointNoSecondary" xml:space="preserve">
+    <value>无备用端点</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointFujian" xml:space="preserve">
+    <value>福建端点</value>
+  </data>
+  <data name="ViewPageTestCompensationGachaLogServiceTimeHeader" xml:space="preserve">
+    <value>补发祈愿记录服务时间</value>
+  </data>
+  <data name="ViewPageTestDesignationGachaLogServiceTimeHeader" xml:space="preserve">
+    <value>指定祈愿记录服务时间</value>
+  </data>
+  <data name="ViewPageTestCompensationCdnServiceTimeHeader" xml:space="preserve">
+    <value>补发 CDN 服务时间</value>
+  </data>
+  <data name="ViewPageTestDesignationCdnServiceTimeHeader" xml:space="preserve">
+    <value>指定 CDN 服务时间</value>
+  </data>
+  <data name="ViewPageTestDays" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="ViewPageTestUserName" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="ViewPageTestGenerateRedeemCodeHeader" xml:space="preserve">
+    <value>生成兑换码</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeCountHeader" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeCountPlaceholder" xml:space="preserve">
+    <value>兑换码数量</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeIsTimeLimited" xml:space="preserve">
+    <value>限时</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeIsTimesLimited" xml:space="preserve">
+    <value>限次</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeServiceType" xml:space="preserve">
+    <value>服务类型</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeValueHeader" xml:space="preserve">
+    <value>数值</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeDescriptionHeader" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeDescriptionPlaceholder" xml:space="preserve">
+    <value>兑换码描述</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeExpireHoursHeader" xml:space="preserve">
+    <value>过期小时数</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeTimesHeader" xml:space="preserve">
+    <value>次数</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeTimesPlaceholder" xml:space="preserve">
+    <value>限用次数</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeGenerateButton" xml:space="preserve">
+    <value>生成</value>
+  </data>
+  <data name="ViewPageTestOverrideMetadataBundlePathHeader" xml:space="preserve">
+    <value>覆盖元数据包路径</value>
+  </data>
+  <data name="ViewPageTestMetadataBundlePathPlaceholder" xml:space="preserve">
+    <value>选择一个 .hutaobin 文件或输入其完整路径</value>
+  </data>
+  <data name="ViewPageTestBrowseMetadataBundle" xml:space="preserve">
+    <value>浏览元数据包</value>
+  </data>
+  <data name="ViewPageTestApplyMetadataBundlePath" xml:space="preserve">
+    <value>应用 / 清除元数据包路径</value>
+  </data>
+  <data name="ViewPageTestReloadProtoMetadata" xml:space="preserve">
+    <value>重新加载 Proto 元数据</value>
+  </data>
+  <data name="ViewPageTestRenameDesktopTestFolder" xml:space="preserve">
+    <value>重命名桌面测试文件夹</value>
+  </data>
+  <data name="ViewPageTestCrash" xml:space="preserve">
+    <value>触发崩溃</value>
+  </data>
+  <data name="ViewPageTestRandomInfoBar" xml:space="preserve">
+    <value>随机信息栏通知</value>
+  </data>
+  <data name="ViewPageTestSendToast" xml:space="preserve">
+    <value>发送 Toast 通知</value>
+  </data>
+  <data name="ViewPageTestCheckPathBelongsToSsd" xml:space="preserve">
+    <value>检查路径是否属于固态硬盘</value>
+  </data>
+  <data name="ViewPageTestSpeedGraphHeader" xml:space="preserve">
+    <value>速度图表测试</value>
+  </data>
+  <data name="ViewPageTestOpenGamePackageWindow" xml:space="preserve">
+    <value>打开游戏安装包窗口</value>
+  </data>
+  <data name="ViewPageTestTreatPredownloadAsMain" xml:space="preserve">
+    <value>将预下载视为正式包</value>
+  </data>
+  <data name="ViewPageTestEnableBetaGameInstall" xml:space="preserve">
+    <value>启用测试版游戏安装</value>
+  </data>
+  <data name="ViewPageTestExtractGameBlocks" xml:space="preserve">
+    <value>解压游戏数据块</value>
+  </data>
+  <data name="ViewPageTestExtractGameExecutable" xml:space="preserve">
+    <value>解压游戏可执行文件</value>
+  </data>
+  <data name="ViewPageTestExtractExeIsOversea" xml:space="preserve">
+    <value>国际服</value>
+  </data>
+  <data name="ViewPageTestExtractExeIsPredownload" xml:space="preserve">
+    <value>预下载</value>
+  </data>
+  <data name="ViewPageTestUploadAnnouncementHeader" xml:space="preserve">
+    <value>上传公告</value>
+  </data>
+  <data name="ViewPageTestAnnouncementTitleHeader" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="ViewPageTestAnnouncementTitlePlaceholder" xml:space="preserve">
+    <value>请输入标题</value>
+  </data>
+  <data name="ViewPageTestAnnouncementLinkHeader" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="ViewPageTestAnnouncementLinkPlaceholder" xml:space="preserve">
+    <value>请输入链接</value>
+  </data>
+  <data name="ViewPageTestAnnouncementVersionThresholdHeader" xml:space="preserve">
+    <value>版本阈值</value>
+  </data>
+  <data name="ViewPageTestAnnouncementVersionThresholdPlaceholder" xml:space="preserve">
+    <value>显示的最大版本（留空则对所有版本显示）</value>
+  </data>
+  <data name="ViewPageTestAnnouncementContentHeader" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="ViewPageTestAnnouncementContentPlaceholder" xml:space="preserve">
+    <value>请输入内容</value>
+  </data>
+  <data name="ViewPageTestAnnouncementSeverityHeader" xml:space="preserve">
+    <value>严重程度</value>
+  </data>
+  <data name="ViewPageTestAnnouncementUploadButton" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="ViewPageTestSectionAnnouncement" xml:space="preserve">
+    <value>公告</value>
   </data>
 </root>

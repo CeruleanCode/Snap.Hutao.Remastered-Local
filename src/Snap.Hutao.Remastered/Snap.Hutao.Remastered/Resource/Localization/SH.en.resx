@@ -6351,4 +6351,250 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewShortcutEditorWarningToolTip" xml:space="preserve">
     <value>It's recommended to use a modifier key (like Ctrl, Alt, or Win) along with it.</value>
   </data>
+  <data name="ViewPagePluginOfficialBadge" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="ViewPagePluginTrustThirdPartyHeader" xml:space="preserve">
+    <value>Trust third-party plugins</value>
+  </data>
+  <data name="ViewPagePluginTrustThirdPartyDescription" xml:space="preserve">
+    <value>Allow third-party plugins to load and enable automatically with the app and skip trust confirmations when installing, enabling, or updating them. Official plugins do not need this setting.</value>
+  </data>
+  <data name="ViewPageTestSectionWebView" xml:space="preserve">
+    <value>WebView</value>
+  </data>
+  <data name="ViewPageTestSectionState" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="ViewPageTestSectionConditionOverride" xml:space="preserve">
+    <value>Condition Override</value>
+  </data>
+  <data name="ViewPageTestSectionHutaoCloud" xml:space="preserve">
+    <value>Hutao Cloud</value>
+  </data>
+  <data name="ViewPageTestSectionMetadata" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="ViewPageTestSectionTesting" xml:space="preserve">
+    <value>Testing</value>
+  </data>
+  <data name="ViewPageTestSectionGamePackage" xml:space="preserve">
+    <value>Game Package</value>
+  </data>
+  <data name="ViewPageTestWebViewAdoptCalculator" xml:space="preserve">
+    <value>Adopt Calculator</value>
+  </data>
+  <data name="ViewPageTestWebViewCommunityGameRecord" xml:space="preserve">
+    <value>Community Game Record</value>
+  </data>
+  <data name="ViewPageTestWebViewSignInReward" xml:space="preserve">
+    <value>SignIn Reward</value>
+  </data>
+  <data name="ViewPageTestResetGuideStateHeader" xml:space="preserve">
+    <value>Reset Guide State</value>
+  </data>
+  <data name="ViewPageTestResetGuideStateButton" xml:space="preserve">
+    <value>Reset (No restart)</value>
+  </data>
+  <data name="ViewPageTestResizeMainWindowHeader" xml:space="preserve">
+    <value>Resize MainWindow</value>
+  </data>
+  <data name="ViewPageTestResetMainWindowButton" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="ViewPageTestOverrideElevationRequirementHeader" xml:space="preserve">
+    <value>Override Elevation Requirement</value>
+  </data>
+  <data name="ViewPageTestOverrideUpdateVersionComparisonHeader" xml:space="preserve">
+    <value>Override Update Version Comparison</value>
+  </data>
+  <data name="ViewPageTestForceShowUpdateDialogHeader" xml:space="preserve">
+    <value>Force Show Update Dialog</value>
+  </data>
+  <data name="ViewPageTestForceShowUpdateDialogDescription" xml:space="preserve">
+    <value>Show the update dialog without requiring an actual new version</value>
+  </data>
+  <data name="ViewPageTestOverridePackageConvertDirectoryPermissionsHeader" xml:space="preserve">
+    <value>Override Package Convert Directory Permission Requirement</value>
+  </data>
+  <data name="ViewPageTestOverrideHardDriveTypeHeader" xml:space="preserve">
+    <value>Override Hard Drive Type</value>
+  </data>
+  <data name="ViewPageTestHardDriveTypeHdd" xml:space="preserve">
+    <value>HDD</value>
+  </data>
+  <data name="ViewPageTestHardDriveTypeSsd" xml:space="preserve">
+    <value>SSD</value>
+  </data>
+  <data name="ViewPageTestAlwaysFirstRunAfterUpdateHeader" xml:space="preserve">
+    <value>Always Treat As First Run After Update</value>
+  </data>
+  <data name="ViewPageTestPreviewAlphaUpdateWindowHeader" xml:space="preserve">
+    <value>Preview Alpha Update Window</value>
+  </data>
+  <data name="ViewPageTestPreviewAlphaUpdateWindowDescription" xml:space="preserve">
+    <value>Preview the update history for this installed build</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointHeader" xml:space="preserve">
+    <value>Alpha Build Generic API Endpoint</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointOversea" xml:space="preserve">
+    <value>Oversea Endpoints</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointChina" xml:space="preserve">
+    <value>Chinese Endpoints</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointNoSecondary" xml:space="preserve">
+    <value>No Secondary Endpoints</value>
+  </data>
+  <data name="ViewPageTestAlphaBuildEndpointFujian" xml:space="preserve">
+    <value>Fujian Endpoints</value>
+  </data>
+  <data name="ViewPageTestCompensationGachaLogServiceTimeHeader" xml:space="preserve">
+    <value>Compensation GachaLog Service Time</value>
+  </data>
+  <data name="ViewPageTestDesignationGachaLogServiceTimeHeader" xml:space="preserve">
+    <value>Designation GachaLog Service Time</value>
+  </data>
+  <data name="ViewPageTestCompensationCdnServiceTimeHeader" xml:space="preserve">
+    <value>Compensation Cdn Service Time</value>
+  </data>
+  <data name="ViewPageTestDesignationCdnServiceTimeHeader" xml:space="preserve">
+    <value>Designation Cdn Service Time</value>
+  </data>
+  <data name="ViewPageTestDays" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="ViewPageTestUserName" xml:space="preserve">
+    <value>UserName</value>
+  </data>
+  <data name="ViewPageTestGenerateRedeemCodeHeader" xml:space="preserve">
+    <value>Generate Redeem Code</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeCountHeader" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeCountPlaceholder" xml:space="preserve">
+    <value>Code count</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeIsTimeLimited" xml:space="preserve">
+    <value>IsTimeLimited</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeIsTimesLimited" xml:space="preserve">
+    <value>IsTimesLimited</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeServiceType" xml:space="preserve">
+    <value>ServiceType</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeValueHeader" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeDescriptionHeader" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeDescriptionPlaceholder" xml:space="preserve">
+    <value>Code description</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeExpireHoursHeader" xml:space="preserve">
+    <value>Expire Hours</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeTimesHeader" xml:space="preserve">
+    <value>Times</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeTimesPlaceholder" xml:space="preserve">
+    <value>Limited times</value>
+  </data>
+  <data name="ViewPageTestRedeemCodeGenerateButton" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="ViewPageTestOverrideMetadataBundlePathHeader" xml:space="preserve">
+    <value>Override Metadata Bundle Path</value>
+  </data>
+  <data name="ViewPageTestMetadataBundlePathPlaceholder" xml:space="preserve">
+    <value>Select a .hutaobin file or enter its full path</value>
+  </data>
+  <data name="ViewPageTestBrowseMetadataBundle" xml:space="preserve">
+    <value>Browse Metadata Bundle</value>
+  </data>
+  <data name="ViewPageTestApplyMetadataBundlePath" xml:space="preserve">
+    <value>Apply / Clear Metadata Bundle Path</value>
+  </data>
+  <data name="ViewPageTestReloadProtoMetadata" xml:space="preserve">
+    <value>Reload Proto Metadata</value>
+  </data>
+  <data name="ViewPageTestRenameDesktopTestFolder" xml:space="preserve">
+    <value>Rename Desktop TestFolder</value>
+  </data>
+  <data name="ViewPageTestCrash" xml:space="preserve">
+    <value>Crash</value>
+  </data>
+  <data name="ViewPageTestRandomInfoBar" xml:space="preserve">
+    <value>Random InfoBar</value>
+  </data>
+  <data name="ViewPageTestSendToast" xml:space="preserve">
+    <value>Send Toast</value>
+  </data>
+  <data name="ViewPageTestCheckPathBelongsToSsd" xml:space="preserve">
+    <value>Check path belongs to a SSD</value>
+  </data>
+  <data name="ViewPageTestSpeedGraphHeader" xml:space="preserve">
+    <value>SpeedGraphTest</value>
+  </data>
+  <data name="ViewPageTestOpenGamePackageWindow" xml:space="preserve">
+    <value>Open The Game Package Window</value>
+  </data>
+  <data name="ViewPageTestTreatPredownloadAsMain" xml:space="preserve">
+    <value>Treat Predownload As Main</value>
+  </data>
+  <data name="ViewPageTestEnableBetaGameInstall" xml:space="preserve">
+    <value>Enable Beta Game Install</value>
+  </data>
+  <data name="ViewPageTestExtractGameBlocks" xml:space="preserve">
+    <value>Extract Game Blocks</value>
+  </data>
+  <data name="ViewPageTestExtractGameExecutable" xml:space="preserve">
+    <value>Extract Game Executable</value>
+  </data>
+  <data name="ViewPageTestExtractExeIsOversea" xml:space="preserve">
+    <value>IsOversea</value>
+  </data>
+  <data name="ViewPageTestExtractExeIsPredownload" xml:space="preserve">
+    <value>IsPredownload</value>
+  </data>
+  <data name="ViewPageTestUploadAnnouncementHeader" xml:space="preserve">
+    <value>Upload Announcement</value>
+  </data>
+  <data name="ViewPageTestAnnouncementTitleHeader" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="ViewPageTestAnnouncementTitlePlaceholder" xml:space="preserve">
+    <value>Please input title</value>
+  </data>
+  <data name="ViewPageTestAnnouncementLinkHeader" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="ViewPageTestAnnouncementLinkPlaceholder" xml:space="preserve">
+    <value>Please input link</value>
+  </data>
+  <data name="ViewPageTestAnnouncementVersionThresholdHeader" xml:space="preserve">
+    <value>Version Threshold</value>
+  </data>
+  <data name="ViewPageTestAnnouncementVersionThresholdPlaceholder" xml:space="preserve">
+    <value>Max present version (leave empty to present in all versions)</value>
+  </data>
+  <data name="ViewPageTestAnnouncementContentHeader" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="ViewPageTestAnnouncementContentPlaceholder" xml:space="preserve">
+    <value>Please input content</value>
+  </data>
+  <data name="ViewPageTestAnnouncementSeverityHeader" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="ViewPageTestAnnouncementUploadButton" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="ViewPageTestSectionAnnouncement" xml:space="preserve">
+    <value>Announcement</value>
+  </data>
 </root>

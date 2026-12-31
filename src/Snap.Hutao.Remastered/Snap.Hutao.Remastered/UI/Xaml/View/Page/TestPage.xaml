@@ -28,8 +28,8 @@
                 <TextBlock
                     Margin="1,0,0,5"
                     Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}"
-                    Text="WebView"/>
-                <cwc:SettingsCard Header="Adopt Calculator" IsClickEnabled="True">
+                    Text="{shuxm:ResourceString Name=ViewPageTestSectionWebView}"/>
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestWebViewAdoptCalculator}" IsClickEnabled="True">
                     <mxi:Interaction.Behaviors>
                         <shuxb:StaticEventTriggerBehavior EventName="Click">
                             <shuxba:ShowWebView2WindowAction>
@@ -45,7 +45,7 @@
                     </mxi:Interaction.Behaviors>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="Community Game Record" IsClickEnabled="True">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestWebViewCommunityGameRecord}" IsClickEnabled="True">
                     <mxi:Interaction.Behaviors>
                         <shuxb:StaticEventTriggerBehavior EventName="Click">
                             <shuxba:ShowWebView2WindowAction>
@@ -61,7 +61,7 @@
                     </mxi:Interaction.Behaviors>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="SignIn Reward" IsClickEnabled="True">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestWebViewSignInReward}" IsClickEnabled="True">
                     <mxi:Interaction.Behaviors>
                         <shuxb:StaticEventTriggerBehavior EventName="Click">
                             <shuxba:ShowWebView2WindowAction>
@@ -77,51 +77,51 @@
                     </mxi:Interaction.Behaviors>
                 </cwc:SettingsCard>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="State"/>
-                <cwc:SettingsCard Header="Reset Guide State">
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionState}"/>
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestResetGuideStateHeader}">
                     <wl:LiquidGlassButton
                         shuxcth:ControlMaterialState.IsManaged="True"
                         Command="{x:Bind shv:TestViewModel.ResetGuideStateCommand}"
-                        Content="Reset (No restart)"
+                        Content="{shuxm:ResourceString Name=ViewPageTestResetGuideStateButton}"
                         Style="{ThemeResource SettingButtonStyle}"/>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="Resize MainWindow">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestResizeMainWindowHeader}">
                     <wl:LiquidGlassButton
                         shuxcth:ControlMaterialState.IsManaged="True"
                         Command="{x:Bind DataContext.ResetMainWindowSizeCommand, Mode=OneWay}"
-                        Content="Reset"
+                        Content="{shuxm:ResourceString Name=ViewPageTestResetMainWindowButton}"
                         Style="{ThemeResource SettingButtonStyle}"/>
                 </cwc:SettingsCard>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Condition Override"/>
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionConditionOverride}"/>
 
-                <cwc:SettingsCard Header="Override Elevation Requirement">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestOverrideElevationRequirementHeader}">
                     <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.OverrideElevationRequirement, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="Override Update Version Comparison">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestOverrideUpdateVersionComparisonHeader}">
                     <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.OverrideUpdateVersionComparison, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.ForceUpdateDialogCommand, Mode=OneWay}"
-                    Description="Show the update dialog without requiring an actual new version"
-                    Header="Force Show Update Dialog"
+                    Description="{shuxm:ResourceString Name=ViewPageTestForceShowUpdateDialogDescription}"
+                    Header="{shuxm:ResourceString Name=ViewPageTestForceShowUpdateDialogHeader}"
                     IsClickEnabled="True"/>
 
-                <cwc:SettingsCard Header="Override Package Convert Directory Permission Requirement">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestOverridePackageConvertDirectoryPermissionsHeader}">
                     <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.OverridePackageConvertDirectoryPermissionsRequirement, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="Override Hard Drive Type">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestOverrideHardDriveTypeHeader}">
                     <StackPanel Orientation="Horizontal" Spacing="{ThemeResource SettingsCardContentControlSpacing}">
                         <wl:LiquidGlassToggleSwitch
                             shuxcth:ControlMaterialState.IsManaged="True"
                             IsEnabled="{x:Bind HardDriveTypeToggle.IsOn, Mode=OneWay}"
                             IsOn="{x:Bind DataContext.OverrideHardDriveTypeIsSolidState, Mode=TwoWay}"
-                            OffContent="HDD"
-                            OnContent="SSD"/>
+                            OffContent="{shuxm:ResourceString Name=ViewPageTestHardDriveTypeHdd}"
+                            OnContent="{shuxm:ResourceString Name=ViewPageTestHardDriveTypeSsd}"/>
                         <wl:LiquidGlassToggleSwitch
                             x:Name="HardDriveTypeToggle"
                             shuxcth:ControlMaterialState.IsManaged="True"
@@ -129,37 +129,37 @@
                     </StackPanel>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="Always Treat As First Run After Update">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestAlwaysFirstRunAfterUpdateHeader}">
                     <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.AlwaysIsFirstRunAfterUpdate, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.OpenAlphaUpdatePreviewCommand, Mode=OneWay}"
-                    Description="Preview the update history for this installed build"
-                    Header="Preview Alpha Update Window"
+                    Description="{shuxm:ResourceString Name=ViewPageTestPreviewAlphaUpdateWindowDescription}"
+                    Header="{shuxm:ResourceString Name=ViewPageTestPreviewAlphaUpdateWindowHeader}"
                     IsClickEnabled="True"/>
 
-                <cwc:SettingsCard Header="Alpha Build Generic API Endpoint">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestAlphaBuildEndpointHeader}">
                     <StackPanel Orientation="Horizontal" Spacing="{ThemeResource SettingsCardContentControlSpacing}">
                         <wl:LiquidGlassToggleSwitch
                             x:Name="GenericApiEndPointToggle"
                             shuxcth:ControlMaterialState.IsManaged="True"
                             IsOn="{x:Bind DataContext.AlphaBuildUseCNPatchEndpoint, Mode=TwoWay}"
-                            OffContent="Oversea Endpoints"
-                            OnContent="Chinese Endpoints"/>
+                            OffContent="{shuxm:ResourceString Name=ViewPageTestAlphaBuildEndpointOversea}"
+                            OnContent="{shuxm:ResourceString Name=ViewPageTestAlphaBuildEndpointChina}"/>
                         <wl:LiquidGlassToggleSwitch
                             shuxcth:ControlMaterialState.IsManaged="True"
                             IsEnabled="{x:Bind GenericApiEndPointToggle.IsOn, Mode=OneWay}"
                             IsOn="{x:Bind DataContext.AlphaBuildUseFJPatchEndpoint, Mode=TwoWay}"
-                            OffContent="No Secondary Endpoints"
-                            OnContent="Fujian Endpoints"/>
+                            OffContent="{shuxm:ResourceString Name=ViewPageTestAlphaBuildEndpointNoSecondary}"
+                            OnContent="{shuxm:ResourceString Name=ViewPageTestAlphaBuildEndpointFujian}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Hutao Cloud"/>
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionHutaoCloud}"/>
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.CompensationGachaLogServiceTimeCommand, Mode=OneWay}"
-                    Header="Compensation GachaLog Service Time"
+                    Header="{shuxm:ResourceString Name=ViewPageTestCompensationGachaLogServiceTimeHeader}"
                     IsClickEnabled="True">
                     <StackPanel
                         VerticalAlignment="Center"
@@ -170,19 +170,19 @@
                             VerticalAlignment="Center"
                             AcceptsExpression="False"
                             Value="{x:Bind DataContext.GachaLogCompensationDays, Mode=TwoWay}"/>
-                        <TextBlock VerticalAlignment="Center" Text="Days"/>
+                        <TextBlock VerticalAlignment="Center" Text="{shuxm:ResourceString Name=ViewPageTestDays}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.DesignationGachaLogServiceTimeCommand, Mode=OneWay}"
-                    Header="Designation GachaLog Service Time"
+                    Header="{shuxm:ResourceString Name=ViewPageTestDesignationGachaLogServiceTimeHeader}"
                     IsClickEnabled="True">
                     <StackPanel
                         VerticalAlignment="Center"
                         Orientation="Horizontal"
                         Spacing="8">
-                        <TextBlock VerticalAlignment="Center" Text="UserName"/>
+                        <TextBlock VerticalAlignment="Center" Text="{shuxm:ResourceString Name=ViewPageTestUserName}"/>
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
                             MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
@@ -193,13 +193,13 @@
                             VerticalAlignment="Center"
                             AcceptsExpression="False"
                             Value="{x:Bind DataContext.GachaLogDesignationOptions.Days, Mode=TwoWay}"/>
-                        <TextBlock VerticalAlignment="Center" Text="Days"/>
+                        <TextBlock VerticalAlignment="Center" Text="{shuxm:ResourceString Name=ViewPageTestDays}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.CompensationCdnServiceTimeCommand, Mode=OneWay}"
-                    Header="Compensation Cdn Service Time"
+                    Header="{shuxm:ResourceString Name=ViewPageTestCompensationCdnServiceTimeHeader}"
                     IsClickEnabled="True">
                     <StackPanel
                         VerticalAlignment="Center"
@@ -210,19 +210,19 @@
                             VerticalAlignment="Center"
                             AcceptsExpression="False"
                             Value="{x:Bind DataContext.CdnCompensationDays, Mode=TwoWay}"/>
-                        <TextBlock VerticalAlignment="Center" Text="Days"/>
+                        <TextBlock VerticalAlignment="Center" Text="{shuxm:ResourceString Name=ViewPageTestDays}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.DesignationCdnServiceTimeCommand, Mode=OneWay}"
-                    Header="Designation Cdn Service Time"
+                    Header="{shuxm:ResourceString Name=ViewPageTestDesignationCdnServiceTimeHeader}"
                     IsClickEnabled="True">
                     <StackPanel
                         VerticalAlignment="Center"
                         Orientation="Horizontal"
                         Spacing="8">
-                        <TextBlock VerticalAlignment="Center" Text="UserName"/>
+                        <TextBlock VerticalAlignment="Center" Text="{shuxm:ResourceString Name=ViewPageTestUserName}"/>
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
                             MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
@@ -233,108 +233,108 @@
                             VerticalAlignment="Center"
                             AcceptsExpression="False"
                             Value="{x:Bind DataContext.CdnDesignationOptions.Days, Mode=TwoWay}"/>
-                        <TextBlock VerticalAlignment="Center" Text="Days"/>
+                        <TextBlock VerticalAlignment="Center" Text="{shuxm:ResourceString Name=ViewPageTestDays}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
                 <Expander
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Stretch"
-                    Header="Generate Redeem Code"
+                    Header="{shuxm:ResourceString Name=ViewPageTestGenerateRedeemCodeHeader}"
                     IsExpanded="True">
                     <StackPanel Spacing="8">
                         <NumberBox
-                            Header="Count"
-                            PlaceholderText="Code count"
+                            Header="{shuxm:ResourceString Name=ViewPageTestRedeemCodeCountHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestRedeemCodeCountPlaceholder}"
                             Text="{x:Bind DataContext.RedeemCodeGenerateOption.Count, Mode=TwoWay}"/>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="IsTimeLimited" IsChecked="{x:Bind DataContext.RedeemCodeGenerateOption.IsTimeLimited, Mode=TwoWay}"/>
-                            <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="IsTimesLimited" IsChecked="{x:Bind DataContext.RedeemCodeGenerateOption.IsTimesLimited, Mode=TwoWay}"/>
+                            <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="{shuxm:ResourceString Name=ViewPageTestRedeemCodeIsTimeLimited}" IsChecked="{x:Bind DataContext.RedeemCodeGenerateOption.IsTimeLimited, Mode=TwoWay}"/>
+                            <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="{shuxm:ResourceString Name=ViewPageTestRedeemCodeIsTimesLimited}" IsChecked="{x:Bind DataContext.RedeemCodeGenerateOption.IsTimesLimited, Mode=TwoWay}"/>
                         </StackPanel>
                         <shuxc:SizeRestrictedContentControl>
                             <wl:LiquidGlassComboBox
                                 shuxcth:ControlMaterialState.IsManaged="True"
                                 shuxcth:ComboBoxPopupLifetime.IsManaged="True"
-                                Header="ServiceType"
+                                Header="{shuxm:ResourceString Name=ViewPageTestRedeemCodeServiceType}"
                                 ItemsSource="{x:Bind RedeemCodeTargetServiceTypes}"
                                 SelectedItem="{x:Bind DataContext.RedeemCodeGenerateOption.ServiceTypeName, Mode=TwoWay}"/>
                         </shuxc:SizeRestrictedContentControl>
                         <NumberBox
-                            Header="Value"
-                            PlaceholderText="Days"
+                            Header="{shuxm:ResourceString Name=ViewPageTestRedeemCodeValueHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestDays}"
                             Text="{x:Bind DataContext.RedeemCodeGenerateOption.Value, Mode=TwoWay}"/>
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
-                            Header="Description"
-                            PlaceholderText="Code description"
+                            Header="{shuxm:ResourceString Name=ViewPageTestRedeemCodeDescriptionHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestRedeemCodeDescriptionPlaceholder}"
                             Text="{x:Bind DataContext.RedeemCodeGenerateOption.Description, Mode=TwoWay}"/>
                         <NumberBox
-                            Header="Expire Hours"
+                            Header="{shuxm:ResourceString Name=ViewPageTestRedeemCodeExpireHoursHeader}"
                             IsEnabled="{x:Bind DataContext.RedeemCodeGenerateOption.IsTimeLimited, Mode=OneWay}"
                             PlaceholderText="72"
                             Text="{x:Bind DataContext.RedeemCodeGenerateOption.ExpireHours, Mode=TwoWay}"/>
                         <NumberBox
-                            Header="Times"
+                            Header="{shuxm:ResourceString Name=ViewPageTestRedeemCodeTimesHeader}"
                             IsEnabled="{x:Bind DataContext.RedeemCodeGenerateOption.IsTimesLimited, Mode=OneWay}"
-                            PlaceholderText="Limited times"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestRedeemCodeTimesPlaceholder}"
                             Text="{x:Bind DataContext.RedeemCodeGenerateOption.Times, Mode=TwoWay}"/>
-                        <wl:LiquidGlassButton shuxcth:ControlMaterialState.IsManaged="True" Command="{x:Bind DataContext.GenerateRedeemCodeCommand, Mode=OneWay}" Content="Generate"/>
+                        <wl:LiquidGlassButton shuxcth:ControlMaterialState.IsManaged="True" Command="{x:Bind DataContext.GenerateRedeemCodeCommand, Mode=OneWay}" Content="{shuxm:ResourceString Name=ViewPageTestRedeemCodeGenerateButton}"/>
                     </StackPanel>
                 </Expander>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Metadata"/>
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionMetadata}"/>
 
-                <cwc:SettingsCard Header="Override Metadata Bundle Path">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestOverrideMetadataBundlePathHeader}">
                     <wl:LiquidGlassTextBox
                         shuxcth:ControlMaterialState.IsManaged="True"
                         MinWidth="{ThemeResource SettingsCardContentControlMinWidth}"
-                        PlaceholderText="Select a .hutaobin file or enter its full path"
+                        PlaceholderText="{shuxm:ResourceString Name=ViewPageTestMetadataBundlePathPlaceholder}"
                         Text="{x:Bind DataContext.MetadataBundlePath, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.PickMetadataBundlePathCommand, Mode=OneWay}"
-                    Header="Browse Metadata Bundle"
+                    Header="{shuxm:ResourceString Name=ViewPageTestBrowseMetadataBundle}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.ApplyMetadataBundlePathCommand, Mode=OneWay}"
-                    Header="Apply / Clear Metadata Bundle Path"
+                    Header="{shuxm:ResourceString Name=ViewPageTestApplyMetadataBundlePath}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.ReloadMetadataCommand, Mode=OneWay}"
-                    Header="Reload Proto Metadata"
+                    Header="{shuxm:ResourceString Name=ViewPageTestReloadProtoMetadata}"
                     IsClickEnabled="True"/>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Testing"/>
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionTesting}"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind shv:TestViewModel.FileOperationRenameCommand}"
-                    Header="Rename Desktop TestFolder"
+                    Header="{shuxm:ResourceString Name=ViewPageTestRenameDesktopTestFolder}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind shv:TestViewModel.ExceptionCommand}"
-                    Header="Crash"
+                    Header="{shuxm:ResourceString Name=ViewPageTestCrash}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.SendRandomInfoBarNotificationCommand, Mode=OneWay}"
-                    Header="Random InfoBar"
+                    Header="{shuxm:ResourceString Name=ViewPageTestRandomInfoBar}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.SendToastNotificationCommand, Mode=OneWay}"
-                    Header="Send Toast"
+                    Header="{shuxm:ResourceString Name=ViewPageTestSendToast}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.CheckPathBelongsToSSDCommand, Mode=OneWay}"
-                    Header="Check path belongs to a SSD"
+                    Header="{shuxm:ResourceString Name=ViewPageTestCheckPathBelongsToSsd}"
                     IsClickEnabled="True"/>
 
-                <cwc:SettingsCard Header="SpeedGraphTest" IsClickEnabled="False">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestSpeedGraphHeader}" IsClickEnabled="False">
                     <StackPanel Orientation="Horizontal">
                         <wl:LiquidGlassButton
                             shuxcth:ControlMaterialState.IsManaged="True"
@@ -344,72 +344,72 @@
                         <wl:LiquidGlassButton
                             shuxcth:ControlMaterialState.IsManaged="True"
                             Command="{x:Bind DataContext.OpenGamePackageWindowCommand, Mode=OneWay}"
-                            Content="Open The Game Package Window"
+                            Content="{shuxm:ResourceString Name=ViewPageTestOpenGamePackageWindow}"
                             Style="{ThemeResource SettingButtonStyle}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Game Package"/>
-                <cwc:SettingsCard Header="Treat Predownload As Main">
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionGamePackage}"/>
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestTreatPredownloadAsMain}">
                     <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.TreatPredownloadAsMain, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
-                <cwc:SettingsCard Header="Enable Beta Game Install">
+                <cwc:SettingsCard Header="{shuxm:ResourceString Name=ViewPageTestEnableBetaGameInstall}">
                     <wl:LiquidGlassToggleSwitch shuxcth:ControlMaterialState.IsManaged="True" IsOn="{x:Bind DataContext.EnableBetaGameInstall, Mode=TwoWay}"/>
                 </cwc:SettingsCard>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.ExtractGameBlocksCommand, Mode=OneWay}"
-                    Header="Extract Game Blocks"
+                    Header="{shuxm:ResourceString Name=ViewPageTestExtractGameBlocks}"
                     IsClickEnabled="True"/>
 
                 <cwc:SettingsCard
                     Command="{x:Bind DataContext.ExtractGameExeCommand, Mode=OneWay}"
-                    Header="Extract Game Executable"
+                    Header="{shuxm:ResourceString Name=ViewPageTestExtractGameExecutable}"
                     IsClickEnabled="True">
                     <StackPanel Orientation="Horizontal" Spacing="{ThemeResource SettingsCardContentControlSpacing}">
-                        <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="IsOversea" IsChecked="{x:Bind DataContext.ExtractExeOptions.IsOversea, Mode=TwoWay}"/>
-                        <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="IsPredownload" IsChecked="{x:Bind DataContext.ExtractExeOptions.IsPreDownload, Mode=TwoWay}"/>
+                        <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="{shuxm:ResourceString Name=ViewPageTestExtractExeIsOversea}" IsChecked="{x:Bind DataContext.ExtractExeOptions.IsOversea, Mode=TwoWay}"/>
+                        <wl:LiquidGlassCheckBox shuxcth:ControlMaterialState.IsManaged="True" Content="{shuxm:ResourceString Name=ViewPageTestExtractExeIsPredownload}" IsChecked="{x:Bind DataContext.ExtractExeOptions.IsPreDownload, Mode=TwoWay}"/>
                     </StackPanel>
                 </cwc:SettingsCard>
 
-                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="Announcement"/>
+                <TextBlock Style="{ThemeResource SettingsSectionHeaderTextBlockStyle}" Text="{shuxm:ResourceString Name=ViewPageTestSectionAnnouncement}"/>
                 <Expander
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Stretch"
-                    Header="Upload Announcement"
+                    Header="{shuxm:ResourceString Name=ViewPageTestUploadAnnouncementHeader}"
                     IsExpanded="True">
                     <StackPanel Spacing="8">
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
-                            Header="Title"
-                            PlaceholderText="Please input title"
+                            Header="{shuxm:ResourceString Name=ViewPageTestAnnouncementTitleHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestAnnouncementTitlePlaceholder}"
                             Text="{x:Bind DataContext.Announcement.Title, Mode=TwoWay}"/>
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
-                            Header="Link"
-                            PlaceholderText="Please input link"
+                            Header="{shuxm:ResourceString Name=ViewPageTestAnnouncementLinkHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestAnnouncementLinkPlaceholder}"
                             Text="{x:Bind DataContext.Announcement.Link, Mode=TwoWay}"/>
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
-                            Header="Version Threshold"
-                            PlaceholderText="Max present version(leave empty to present in all version)"
+                            Header="{shuxm:ResourceString Name=ViewPageTestAnnouncementVersionThresholdHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestAnnouncementVersionThresholdPlaceholder}"
                             Text="{x:Bind DataContext.Announcement.MaxPresentVersion, Mode=TwoWay}"/>
                         <wl:LiquidGlassTextBox
                             shuxcth:ControlMaterialState.IsManaged="True"
                             AcceptsReturn="True"
-                            Header="Content"
-                            PlaceholderText="Please input content"
+                            Header="{shuxm:ResourceString Name=ViewPageTestAnnouncementContentHeader}"
+                            PlaceholderText="{shuxm:ResourceString Name=ViewPageTestAnnouncementContentPlaceholder}"
                             Text="{x:Bind DataContext.Announcement.Content, Mode=TwoWay}"/>
                         <shuxc:SizeRestrictedContentControl>
                             <wl:LiquidGlassComboBox
                                 shuxcth:ControlMaterialState.IsManaged="True"
                                 shuxcth:ComboBoxPopupLifetime.IsManaged="True"
-                                Header="Severity"
+                                Header="{shuxm:ResourceString Name=ViewPageTestAnnouncementSeverityHeader}"
                                 ItemsSource="{x:Bind InfoBarSeverities}"
                                 SelectedItem="{x:Bind DataContext.Announcement.SeverityName, Mode=TwoWay}"/>
                         </shuxc:SizeRestrictedContentControl>
-                        <wl:LiquidGlassButton shuxcth:ControlMaterialState.IsManaged="True" Command="{x:Bind DataContext.UploadAnnouncementCommand, Mode=OneWay}" Content="Upload"/>
+                        <wl:LiquidGlassButton shuxcth:ControlMaterialState.IsManaged="True" Command="{x:Bind DataContext.UploadAnnouncementCommand, Mode=OneWay}" Content="{shuxm:ResourceString Name=ViewPageTestAnnouncementUploadButton}"/>
                     </StackPanel>
                 </Expander>
             </StackPanel>
