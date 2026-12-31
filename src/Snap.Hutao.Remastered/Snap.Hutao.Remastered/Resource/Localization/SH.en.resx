@@ -4591,6 +4591,9 @@ Space Available: {2}</value>
   <data name="ViewPagePluginSettingTitle" xml:space="preserve">
     <value>Plugin Settings</value>
   </data>
+  <data name="ViewPagePluginSettingIslandAutoEnableOnLoad" xml:space="preserve">
+    <value>Auto-enable injection when plugin loads</value>
+  </data>
   <data name="ViewPagePluginSettingEmptyTitle" xml:space="preserve">
     <value>No Settings</value>
   </data>

@@ -113,6 +113,7 @@ public sealed partial class PluginSettingItem : ObservableObject
     }
 
     public string Name { get; }
+    public string DisplayName => Name.Equals(PluginService.UnlockIslandAutoEnableSetting, StringComparison.OrdinalIgnoreCase) ? SH.ViewPagePluginSettingIslandAutoEnableOnLoad : Name;
     public string Description { get; }
     public string DefaultText => Convert.ToString(defaultValue, CultureInfo.CurrentCulture) ?? string.Empty;
     public Visibility TextVisibility => defaultValue is string ? Visibility.Visible : Visibility.Collapsed;

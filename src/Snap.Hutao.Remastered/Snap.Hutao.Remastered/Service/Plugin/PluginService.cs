@@ -41,6 +41,8 @@ internal sealed partial class PluginService
     private bool started;
     private bool shuttingDown;
     private bool recovery;
+    internal const string UnlockIslandAutoEnableSetting = "AutoEnableIslandOnLoad";
+
     internal bool RecoveryMode => recovery;
     internal event Action? Changed;
 
@@ -121,6 +123,23 @@ internal sealed partial class PluginService
         }
     }
 
+    // The official unlockIsland package can opt into enabling the host injection option each time it loads.
+    private void ApplyIslandAutoEnable(string id)
+    {
+        if (!IsIslandInjectionAvailable || !id.Equals("unlockIsland", StringComparison.OrdinalIgnoreCase)) return;
+        try
+        {
+            if (!active.TryGetValue(id, out ActiveSession? value)) return;
+            if (!value.Session.Settings.Any(setting => setting.Name.Equals(UnlockIslandAutoEnableSetting, StringComparison.OrdinalIgnoreCase) && setting.Value is true)) return;
+            LaunchOptions options = serviceProvider.GetRequiredService<LaunchOptions>();
+            if (!options.IsIslandEnabled.Value) options.IsIslandEnabled.Value = true;
+        }
+        catch (Exception error)
+        {
+            Log(NotificationKind.Warning, "Island auto-enable skipped: " + error.Message);
+        }
+    }
+
     internal bool IsActive(string id) => active.ContainsKey(id);
     internal bool IsIslandInjectionAvailable => active.ContainsKey("unlockIsland")
         && workspaces.TryGetValue("unlockIsland", out Workspace? workspace)
@@ -149,8 +168,16 @@ internal sealed partial class PluginService
 
     internal IReadOnlyList<CommandContribution> Commands(string id) => GetActive(id).Session.Commands;
     internal IReadOnlyList<RegisteredPluginSetting> Settings(string id) => GetActive(id).Session.Settings;
-    internal Task SetSettingAsync(string id, string name, object value) => GetActive(id).Session.SetSettingAsync(name, value);
-    internal Task ResetSettingAsync(string id, string name) => GetActive(id).Session.ResetSettingAsync(name);
+    internal async Task SetSettingAsync(string id, string name, object value)
+    {
+        await GetActive(id).Session.SetSettingAsync(name, value);
+        ApplyIslandAutoEnable(id);
+    }
+    internal async Task ResetSettingAsync(string id, string name)
+    {
+        await GetActive(id).Session.ResetSettingAsync(name);
+        ApplyIslandAutoEnable(id);
+    }
     internal Task ExecuteAsync(string id, string command) => GetActive(id).Session.ExecuteAsync(command);
 
     private ActiveSession GetActive(string id) => active.TryGetValue(id, out ActiveSession? value) ? value : throw HutaoException.InvalidOperation("Plugin is not active: " + id);
@@ -290,6 +317,7 @@ internal sealed partial class PluginService
                     Log, Notify, (dialog, token) => serviceProvider.GetRequiredService<IContentDialogQueue>().EnqueueAndShowAsync(dialog, token).ShowTask,
                     hash, registerMetadataProvider: serviceProvider.GetRequiredService<App>().RegisterPluginMetadataProvider, commitActivation: Commit, locateGamePath: LocateGamePathAsync);
                 active.Add(canonicalId, new(session, hash));
+                ApplyIslandAutoEnable(canonicalId);
                 if (state.BackupHash is not null && state.PendingHash is null)
                 {
                     try

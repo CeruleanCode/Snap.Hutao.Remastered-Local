@@ -127,7 +127,7 @@
 
                                                     <!--  设置名称和描述  -->
                                                     <StackPanel Grid.Row="0">
-                                                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name}"/>
+                                                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind DisplayName}"/>
 
                                                         <TextBlock
                                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -162,7 +162,8 @@
                                                                 shuxcth:ControlMaterialState.IsManaged="True"
                                                                 IsOn="{x:Bind Flag, Mode=TwoWay}"
                                                                 OffContent="{shuxm:ResourceString Name=ViewPagePluginSettingToggleOff}"
-                                                                OnContent="{shuxm:ResourceString Name=ViewPagePluginSettingToggleOn}"/>
+                                                                OnContent="{shuxm:ResourceString Name=ViewPagePluginSettingToggleOn}"
+                                                                Visibility="{x:Bind FlagVisibility}"/>
 
                                                         </StackPanel>
                                                         <!--  操作按钮  -->
