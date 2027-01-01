@@ -41,9 +41,10 @@ internal sealed partial class PluginService
     private bool started;
     private bool shuttingDown;
     private bool recovery;
+    private bool recoveryAutoLoadSkipped;
     internal const string UnlockIslandAutoEnableSetting = "AutoEnableIslandOnLoad";
 
-    internal bool RecoveryMode => recovery;
+    internal bool RecoveryAutoLoadSkipped => recoveryAutoLoadSkipped;
     internal event Action? Changed;
 
     private string CrashMarker => Path.Combine(PluginPackageStore.StateRoot, "running");
@@ -208,10 +209,17 @@ internal sealed partial class PluginService
         try
         {
             EnsureStore();
-            if (recovery) return;
+            bool autoLoadOnStartup = LocalSetting.Get(SettingKeys.PluginAutoLoadOnStartup, false);
+            bool autoLoadAfterUnexpectedExit = LocalSetting.Get(SettingKeys.PluginAutoLoadAfterUnexpectedExit, false);
+            recoveryAutoLoadSkipped = recovery && !(autoLoadAfterUnexpectedExit && autoLoadOnStartup);
+            if (recovery)
+            {
+                if (!autoLoadAfterUnexpectedExit) return;
+                Log(NotificationKind.Warning, "Previous plugin host exit was unclean; automatic loading continues because the recovery auto-load option is enabled.");
+            }
             // Both official and third-party plugins load at startup only when the user opts in.
             // Elevated sessions load plugins too: the default configuration restarts as administrator.
-            if (!LocalSetting.Get(SettingKeys.PluginAutoLoadOnStartup, false)) return;
+            if (!autoLoadOnStartup) return;
             bool trustThirdParty = LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false);
             foreach (InstalledPlugin item in await ScanAsync())
             {

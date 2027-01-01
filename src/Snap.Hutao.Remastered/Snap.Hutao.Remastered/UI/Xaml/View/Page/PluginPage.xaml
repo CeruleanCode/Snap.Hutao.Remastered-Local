@@ -328,6 +328,15 @@
                                     IsOn="{x:Bind DataContext.AutoLoadPluginsOnStartup, Mode=TwoWay}"/>
                             </cwc:SettingsCard>
 
+                            <!--  非正常退出后自动加载插件  -->
+                            <cwc:SettingsCard
+                                Description="{shuxm:ResourceString Name=ViewPagePluginAutoLoadAfterUnexpectedExitDescription}"
+                                Header="{shuxm:ResourceString Name=ViewPagePluginAutoLoadAfterUnexpectedExitHeader}">
+                                <ToggleSwitch
+                                    MinWidth="0"
+                                    IsOn="{x:Bind DataContext.AutoLoadPluginsAfterUnexpectedExit, Mode=TwoWay}"/>
+                            </cwc:SettingsCard>
+
                             <!--  信任第三方插件  -->
                             <cwc:SettingsCard
                                 Description="{shuxm:ResourceString Name=ViewPagePluginTrustThirdPartyDescription}"

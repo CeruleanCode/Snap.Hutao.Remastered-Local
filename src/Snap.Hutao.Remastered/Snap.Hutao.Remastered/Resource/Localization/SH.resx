@@ -6867,6 +6867,12 @@
   <data name="ViewPagePluginAutoLoadOnStartupDescription" xml:space="preserve">
     <value>开启后，应用启动时会自动加载已启用的插件：官方插件在包哈希已获批准时自动加载，第三方插件还需开启「信任第三方插件」。默认关闭，关闭时需在插件管理中手动启用。修改后在下次启动时生效。</value>
   </data>
+  <data name="ViewPagePluginAutoLoadAfterUnexpectedExitHeader" xml:space="preserve">
+    <value>非正常退出后自动加载插件</value>
+  </data>
+  <data name="ViewPagePluginAutoLoadAfterUnexpectedExitDescription" xml:space="preserve">
+    <value>开启后，即使检测到上次插件宿主未正常退出，本次启动也会继续按「启动自动加载插件」的规则自动加载插件。默认关闭；关闭时异常退出后的下次启动会跳过自动加载。修改后在下次启动时生效。</value>
+  </data>
   <data name="ViewPageTestSectionWebView" xml:space="preserve">
     <value>网页视图</value>
   </data>

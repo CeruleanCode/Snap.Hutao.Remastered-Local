@@ -208,6 +208,7 @@ public static class SettingKeys
 
     // Plugin
     public const string PluginAutoLoadOnStartup                       = "Snap::Hutao::Plugin::AutoLoadOnStartup";
+    public const string PluginAutoLoadAfterUnexpectedExit             = "Snap::Hutao::Plugin::AutoLoadAfterUnexpectedExit";
     public const string PluginTrustThirdPartyPlugins                  = "Snap::Hutao::Plugin::TrustThirdPartyPlugins";
 
     // Metadata

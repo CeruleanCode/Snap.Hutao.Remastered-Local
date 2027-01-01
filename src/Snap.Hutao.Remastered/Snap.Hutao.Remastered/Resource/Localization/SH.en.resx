@@ -6369,6 +6369,12 @@ Ordinary launch does not require Island support. Compatibility is checked separa
   <data name="ViewPagePluginAutoLoadOnStartupDescription" xml:space="preserve">
     <value>When on, enabled plugins load automatically when the app starts: official plugins once their package hash is approved, and third-party plugins only when "Trust third-party plugins" is also on. Off by default; when off, enable plugins manually in Plugin Management. Takes effect on next launch.</value>
   </data>
+  <data name="ViewPagePluginAutoLoadAfterUnexpectedExitHeader" xml:space="preserve">
+    <value>Auto-load plugins after an unexpected exit</value>
+  </data>
+  <data name="ViewPagePluginAutoLoadAfterUnexpectedExitDescription" xml:space="preserve">
+    <value>When on, plugins still auto-load according to "Auto-load plugins on startup" rules even if the previous plugin host did not exit normally. Off by default; when off, startup after an unclean exit skips automatic loading. Takes effect on next launch.</value>
+  </data>
   <data name="ViewPageTestSectionWebView" xml:space="preserve">
     <value>WebView</value>
   </data>

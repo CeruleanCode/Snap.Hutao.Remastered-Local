@@ -68,6 +68,21 @@ public sealed partial class PluginViewModel : Abstraction.ViewModel
         }
     }
 
+    public bool AutoLoadPluginsAfterUnexpectedExit
+    {
+        get => LocalSetting.Get(SettingKeys.PluginAutoLoadAfterUnexpectedExit, false);
+        set
+        {
+            if (LocalSetting.Get(SettingKeys.PluginAutoLoadAfterUnexpectedExit, false) == value)
+            {
+                return;
+            }
+
+            LocalSetting.Set(SettingKeys.PluginAutoLoadAfterUnexpectedExit, value);
+            OnPropertyChanged();
+        }
+    }
+
     public bool TrustThirdPartyPlugins
     {
         get => LocalSetting.Get(SettingKeys.PluginTrustThirdPartyPlugins, false);
@@ -89,7 +104,7 @@ public sealed partial class PluginViewModel : Abstraction.ViewModel
     {
         pluginService.Changed += OnPluginsChanged;
         await RunAsync(RefreshAsync);
-        if (pluginService.RecoveryMode && !IsStatusOpen && !token.IsCancellationRequested)
+        if (pluginService.RecoveryAutoLoadSkipped && !IsStatusOpen && !token.IsCancellationRequested)
         {
             Show(InfoBarSeverity.Warning, SH.ViewPagePluginRecovery);
         }
