@@ -4,124 +4,64 @@
 
 <div align="center">
   <h1>Snap Hutao Remastered · Local Offline Edition</h1>
-  <p>A local offline branch of the Hutao toolbox for Windows — removing dependencies on Hutao official servers while keeping the everyday game tools.</p>
-</div>
-
-<div align="center">
+  <p>A local offline branch of the Hutao toolbox for Windows — no Hutao official servers, everyday game tools kept.</p>
 
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)
-![.NET](https://img.shields.io/badge/.NET-11-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![License](https://img.shields.io/github/license/CeruleanCode/Snap.Hutao.Remastered-Local?style=flat-square)
 ![Latest Release](https://img.shields.io/github/v/release/CeruleanCode/Snap.Hutao.Remastered-Local?style=flat-square)
-![Downloads](https://img.shields.io/github/downloads/CeruleanCode/Snap.Hutao.Remastered-Local/total.svg?style=flat-square)
 
 [中文](README.md) | **English**
-
 </div>
 
 ---
 
-## 🏢 About This Project
+## About
 
-This project is maintained by the open-source organization **[CeruleanCode](https://github.com/CeruleanCode)** — an open-source organization built on vibe coding. CeruleanCode keeps provenance clear: branches based on upstream projects state their source and contributors, and changes focus on interaction details, platform adaptation and stability.
+Snap Hutao is an open-source (MIT) Windows game toolbox. This repository is the **Local Offline Edition** maintained by [CeruleanCode](https://github.com/CeruleanCode): it removes dependencies on Hutao official servers and keeps the common game tools working offline.
 
-- **Upstream**: built from the community-archived `upstream-final`, originating from [DGP Studio](https://github.com/DGP-Studio)'s Hutao toolbox (Snap Hutao) and [SnapHutaoRemasteringProject](https://github.com/SnapHutaoRemasteringProject)'s Snap.Hutao.Remastered. Original code, documentation and art assets remain the copyright of their upstream authors. This project follows the [MIT License](LICENSE) and retains upstream copyright notices.
-- **Independence**: this is an independent, unofficial branch with no affiliation to the upstream official team or to miHoYo / HoYoverse.
-- **Disclaimer**: as with the original project, no guarantee is made regarding the safety, reliability or account security of any feature. Use at your own risk.
+- **Upstream**: based on the community-archived `upstream-final`, from [DGP Studio](https://github.com/DGP-Studio)'s Snap Hutao and [SnapHutaoRemasteringProject](https://github.com/SnapHutaoRemasteringProject)'s Snap.Hutao.Remastered, under the [MIT License](LICENSE).
+- **Independence**: an unofficial branch with no affiliation to the upstream team or to miHoYo / HoYoverse.
+- **Disclaimer**: no guarantee is made regarding safety, reliability or account security; use at your own risk.
 
-## 📖 Introduction
+### What's different in the Local Offline Edition
 
-Snap Hutao is an open-source Genshin Impact toolbox under the MIT license, designed for modern Windows to improve the desktop gaming experience. This repository's **Local Offline Edition** keeps that goal while removing dependencies on Hutao official servers, so core features work offline.
+- Removes / hides Hutao server dependencies: passport accounts, wish cloud sync, Hutao cloud announcements, guides, statistics upload, online updates, wallpapers and telemetry.
+- Bundles metadata (15 languages); no first-run network fetch.
+- Prefers the official image CDN, falls back to the Enka mirror, then a local placeholder.
+- Keeps Toast notifications, the announcement entry, and personal / official game records on the Spiral Abyss and Imaginarium Theater pages.
 
-### What the Local Offline Edition changes
+## Download & Installation
 
-- Removes / hides dependencies on Hutao official servers: Hutao passport accounts, wish cloud sync, Hutao cloud announcements, guides, statistics upload, online updates, online wallpapers and telemetry.
-- Bundles metadata with the application (15 languages); no first-run network fetch is required.
-- Keeps the announcement entry on the home page (local / in-game announcements and the event calendar, without Hutao cloud announcements) and keeps the Spiral Abyss / Imaginarium Theater navigation. Those two pages drop Hutao cloud upload and statistics tabs, keeping personal records and official game-record refresh.
-- Image sources prefer the official image CDN; when official images are missing, the Enka mirror fills the gap; otherwise a local placeholder is used or the icon is hidden.
-- When running elevated, the notification host is created directly with the Explorer token instead of launching `explorer.exe`, avoiding interception by security software while keeping Toast notifications.
-
-## 🚀 Download & Installation
-
-Download the latest version from [GitHub Releases](https://github.com/CeruleanCode/Snap.Hutao.Remastered-Local/releases/latest):
+Download the latest release from [GitHub Releases](https://github.com/CeruleanCode/Snap.Hutao.Remastered-Local/releases/latest):
 
 | File | Description |
 | --- | --- |
 | `Snap.Hutao.Remastered-<version>-Setup.exe` | Inno Setup installer; requires administrator privileges |
 | `SHA256SUMS.txt` | SHA-256 checksums of the files above |
 
-- Requirements: Windows 10 19041+ / Windows 11 (x64). The .NET runtime is bundled; no separate installation is needed.
-- Installers are currently **unsigned**, so Windows SmartScreen may warn about an unknown publisher; verify against `SHA256SUMS.txt` before allowing it.
+- Requirements: Windows 10 19041+ / Windows 11 (x64). The .NET runtime is bundled.
+- Installers are **unsigned**, so Windows SmartScreen may warn about an unknown publisher; verify against `SHA256SUMS.txt`.
 
-## 🗑️ Uninstallation
+## Uninstallation
 
-- Go to Settings → Apps → Installed apps, find Snap Hutao Remastered and uninstall it (shortcut: `Win+X` opens Installed apps).
-- Uninstall asks whether to also remove user data and cache; choosing Yes deletes `%LOCALAPPDATA%\SnapHutaoRemastered`, choosing No keeps it.
+Go to Settings → Apps → Installed apps and uninstall Snap Hutao Remastered. Uninstall asks whether to remove user data and cache (`%LOCALAPPDATA%\SnapHutaoRemastered`).
 
-## 🛠️ Build & Local Development
+## Build
 
-- Toolchain: .NET 11 SDK on Windows x64; the app is a WinUI 3 desktop application (`net11.0-windows10.0.26100.0`, self-contained).
-- See [LOCAL-BUILD.md](LOCAL-BUILD.md) (Chinese) for build, deployment and packaging details:
-  - Local build: `dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore`
-  - Build and run directly: `scripts/Deploy-Local.ps1 -Launch` (build output goes to `buildings/` at the repository root, one subfolder per project)
-  - Package a release: `scripts/Package-Local.ps1`; output goes to `artifacts/release/` and is copied to the repository root `dist/` (installer and `SHA256SUMS.txt`).
-- Repository layout: `src/Snap.Hutao.Remastered` holds the app and test projects, `src/Snap.Hutao.Plugin.SDK` the plugin SDK, `Installer/` the installer scripts, and `scripts/` the build and release scripts.
+Requires the .NET 11 SDK on Windows x64; see [LOCAL-BUILD.md](LOCAL-BUILD.md) (Chinese) for details.
 
-## 🔌 Plugin Development
+- Local build: `dotnet build src/Snap.Hutao.Remastered/Snap.Hutao.Remastered/Snap.Hutao.Remastered.csproj -c Release -p:Platform=x64 --no-restore`
+- Run and package: `scripts/Deploy-Local.ps1 -Launch`, `scripts/Package-Local.ps1`
 
-Plugin SDK 2.0 exposes the plugin contract through Windows Runtime interfaces and supports in-process native plugins written in C# Native AOT or C++/WinRT. The repository includes contracts, sample plugins and Visual Studio templates:
+For plugin development see the [Plugin SDK README](src/Snap.Hutao.Plugin.SDK/README.md) ([samples](src/Snap.Hutao.Plugin.SDK/samples), [templates](src/Snap.Hutao.Plugin.SDK/templates)).
 
-- [Plugin SDK README](src/Snap.Hutao.Plugin.SDK/README.md)
-- [Sample plugins](src/Snap.Hutao.Plugin.SDK/samples) (C# AOT, C++ compiled, C++ Core)
-- [Project templates](src/Snap.Hutao.Plugin.SDK/templates)
+## Feedback & Credits
 
-## 🧩 Plugin Ecosystem
-
-Some game extension features are provided as separate plugins. The `unlockIsland` plugin opens the game injection entry points; it is not distributed with this repository — find it yourself.
-
-- Without the plugin installed, the client neither shows nor enables any game injection entry points.
-- After installation, the plugin can be enabled and managed from the client's plugin manager.
-
-## 🤝 Contributing & Feedback
-
-- Open an issue: [CeruleanCode/Snap.Hutao.Remastered-Local/issues](https://github.com/CeruleanCode/Snap.Hutao.Remastered-Local/issues)
-- Open a pull request: [CeruleanCode/Snap.Hutao.Remastered-Local/pulls](https://github.com/CeruleanCode/Snap.Hutao.Remastered-Local/pulls)
-- Before submitting, run a local build and smoke-test with `scripts/Deploy-Local.ps1`.
-
-## 🙏 Credits
-
-- [DGP Studio](https://github.com/DGP-Studio) — original author of the Hutao toolbox
-- [SnapHutaoRemasteringProject](https://github.com/SnapHutaoRemasteringProject) — upstream maintainer of Snap.Hutao.Remastered
-- [HolographicHat](https://github.com/HolographicHat), [UIGF organization](https://uigf.org), [Scighost/Starward](https://github.com/Scighost/Starward)
-- [画画的芦苇](https://space.bilibili.com/274422134) — project icon and banner artwork (copyright DGP Studio; see [res/HutaoLogo/README.md](res/HutaoLogo/README.md))
-- The upstream project has received sponsorship and support from Sentry, Crowdin, SignPath and Greptile
-
-## ⚙️ Tech Stack
-
-- [CommunityToolkit/dotnet](https://github.com/CommunityToolkit/dotnet)
-- [CommunityToolkit/Labs-Windows](https://github.com/CommunityToolkit/Labs-Windows)
-- [CommunityToolkit/Windows](https://github.com/CommunityToolkit/Windows)
-- [dotnet/efcore](https://github.com/dotnet/efcore)
-- [dotnet/runtime](https://github.com/dotnet/runtime)
-- [ghost1372/DevWinUI](https://github.com/ghost1372/DevWinUI)
-- [microsoft/vs-validation](https://github.com/microsoft/vs-validation)
-- [microsoft/WindowsAppSDK](https://github.com/microsoft/WindowsAppSDK)
-- [microsoft/microsoft-ui-xaml](https://github.com/microsoft/microsoft-ui-xaml)
-- [quartznet/quartznet](https://github.com/quartznet/quartznet)
-
-## ⭐ Star History
-
-<a href="https://www.star-history.com/?repos=CeruleanCode%2FSnap.Hutao.Remastered-Local&type=date&legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=CeruleanCode/Snap.Hutao.Remastered-Local&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=CeruleanCode/Snap.Hutao.Remastered-Local&type=date&legend=top-left" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=CeruleanCode/Snap.Hutao.Remastered-Local&type=date&legend=top-left" />
-  </picture>
-</a>
+Issues and suggestions: [Issues](https://github.com/CeruleanCode/Snap.Hutao.Remastered-Local/issues). Thanks to [DGP Studio](https://github.com/DGP-Studio), [SnapHutaoRemasteringProject](https://github.com/SnapHutaoRemasteringProject) and all upstream contributors.
 
 ---
 
 <div align="center">
-  <p><strong>CeruleanCode</strong> · Making the software you open every day worth opening.</p>
-  <p>© 2026 CeruleanCode · Unless otherwise stated, each project is released under the open-source license declared by its repository. This project is based on the upstream Hutao toolbox and follows the <a href="LICENSE">MIT License</a>.</p>
+  <p><strong>CeruleanCode</strong></p>
+  <p>Based on upstream Hutao toolbox, under the <a href="LICENSE">MIT License</a>.</p>
 </div>
