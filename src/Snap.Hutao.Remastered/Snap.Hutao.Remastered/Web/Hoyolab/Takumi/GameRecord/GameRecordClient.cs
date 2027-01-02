@@ -43,7 +43,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<DailyNote.DailyNote>? resp = await builder
+        TypedHttpResponse<Response<DailyNote.DailyNote>>? resp = await builder
             .SendAsync<Response<DailyNote.DailyNote>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -79,7 +79,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<PlayerInfo>? resp = await builder
+        TypedHttpResponse<Response<PlayerInfo>>? resp = await builder
             .SendAsync<Response<PlayerInfo>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -98,7 +98,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<SpiralAbyss.SpiralAbyss>? resp = await builder
+        TypedHttpResponse<Response<SpiralAbyss.SpiralAbyss>>? resp = await builder
             .SendAsync<Response<SpiralAbyss.SpiralAbyss>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -134,7 +134,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<ListWrapper<Character>>? resp = await builder
+        TypedHttpResponse<Response<ListWrapper<Character>>>? resp = await builder
             .SendAsync<Response<ListWrapper<Character>>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -153,7 +153,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<ListWrapper<DetailedCharacter>>? resp = await builder
+        TypedHttpResponse<Response<ListWrapper<DetailedCharacter>>>? resp = await builder
             .SendAsync<Response<ListWrapper<DetailedCharacter>>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -172,7 +172,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<RoleCombat.RoleCombat>? resp = await builder
+        TypedHttpResponse<Response<RoleCombat.RoleCombat>>? resp = await builder
             .SendAsync<Response<RoleCombat.RoleCombat>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -191,7 +191,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<HardChallenge.HardChallenge>? resp = await builder
+        TypedHttpResponse<Response<HardChallenge.HardChallenge>>? resp = await builder
             .SendAsync<Response<HardChallenge.HardChallenge>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -210,7 +210,7 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<HardChallengePopularity>? resp = await builder
+        TypedHttpResponse<Response<HardChallengePopularity>>? resp = await builder
             .SendAsync<Response<HardChallengePopularity>>(httpClient, token)
             .ConfigureAwait(false);
 
@@ -229,16 +229,18 @@ public sealed partial class GameRecordClient : IGameRecordClient
 
         await builder.PrepareForRetryAsync(token).ConfigureAwait(false);
 
-        Response<ActCalendar.ActCalendar>? resp = await builder
+        TypedHttpResponse<Response<ActCalendar.ActCalendar>>? resp = await builder
             .SendAsync<Response<ActCalendar.ActCalendar>>(httpClient, token)
             .ConfigureAwait(false);
 
         return await RetryIf1034Async(builder, userAndUid, resp, SH.WebIndexOrSpiralAbyssVerificationFailed, CardVerificationHeaders.CreateForActCalendar, token).ConfigureAwait(false);
     }
 
-    private async ValueTask<TResponse> RetryIf1034Async<TResponse>(HttpRequestMessageBuilder builder, UserAndUid userAndUid, TResponse? response, string message, Func<IApiEndpoints, CardVerificationHeaders> headersFactory, CancellationToken token = default)
+    private async ValueTask<TResponse> RetryIf1034Async<TResponse>(HttpRequestMessageBuilder builder, UserAndUid userAndUid, TypedHttpResponse<TResponse>? typedResponse, string message, Func<IApiEndpoints, CardVerificationHeaders> headersFactory, CancellationToken token = default)
         where TResponse : class, ICommonResponse<TResponse>
     {
+        TResponse? response = typedResponse?.Body;
+
         // We have a verification procedure to handle
         if (response?.ReturnCode is (int)KnownReturnCode.CODE1034)
         {
@@ -246,7 +248,13 @@ public sealed partial class GameRecordClient : IGameRecordClient
             response.Message = message;
 
             IGeetestService geetestService = serviceProvider.GetRequiredService<IGeetestService>();
-            CardVerificationHeaders headers = headersFactory(apiEndpoints);
+            string? traceId = default;
+            if (typedResponse?.Headers is { } responseHeaders && responseHeaders.TryGetValues("X-Trace-Id", out IEnumerable<string>? traceValues))
+            {
+                traceId = traceValues.FirstOrDefault();
+            }
+
+            CardVerificationHeaders headers = headersFactory(apiEndpoints).WithTrace(traceId);
 
             if (await geetestService.TryVerifyXrpcChallengeAsync(userAndUid.User, headers, token).ConfigureAwait(false) is { } challenge)
             {

@@ -65,6 +65,11 @@ public sealed partial class GeetestService : IGeetestService
             return default;
         }
 
+        if (registration.V4 is { CaptchaId.Length: > 0 } v4)
+        {
+            return await TryVerifyGameRecordV4Async(user, headers, v4.CaptchaId, v4.RiskType, token).ConfigureAwait(false);
+        }
+
         if (await TryVerifyGtChallengeAsync(registration.Gt, registration.Challenge, user.IsOversea, token).ConfigureAwait(false) is not { } data)
         {
             return default;
@@ -77,6 +82,55 @@ public sealed partial class GeetestService : IGeetestService
         }
 
         return result.Challenge;
+    }
+
+    private async ValueTask<string?> TryVerifyGameRecordV4Async(Model.Entity.User user, CardVerificationHeaders headers, string captchaId, string riskType, CancellationToken token)
+    {
+        System.Diagnostics.Debug.WriteLine($"GameRecord: opening GeeTest V4 ({captchaId}).");
+        string? webResult = await PrivateVerifyByWebViewAsync(() => new(captchaId, riskType), token).ConfigureAwait(false);
+        if (string.IsNullOrEmpty(webResult) || TryParseV4Result(webResult) is not { } data)
+        {
+            return default;
+        }
+
+        Response<VerificationResult> verifyResponse = await cardClient.VerifyVerificationAsync(user, headers, new GeetestV4VerificationPayload { V4 = data }, token).ConfigureAwait(false);
+        if (!ResponseValidator.TryValidate(verifyResponse, messenger, out VerificationResult? result))
+        {
+            return default;
+        }
+
+        return result.Challenge;
+    }
+
+    private static GeetestV4VerificationResult? TryParseV4Result(string webResult)
+    {
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(webResult);
+            JsonElement data = document.RootElement;
+            if (data.ValueKind is not JsonValueKind.Object
+                || GetChallengeField(data, "lot_number") is not { Length: > 0 }
+                || GetChallengeField(data, "captcha_output") is not { Length: > 0 }
+                || GetChallengeField(data, "pass_token") is not { Length: > 0 }
+                || !data.TryGetProperty("gen_time", out JsonElement genTime)
+                || genTime.ValueKind is not (JsonValueKind.String or JsonValueKind.Number)
+                || string.IsNullOrWhiteSpace(genTime.ToString()))
+            {
+                return default;
+            }
+
+            return new()
+            {
+                LotNumber = data.GetProperty("lot_number").Clone(),
+                CaptchaOutput = data.GetProperty("captcha_output").Clone(),
+                PassToken = data.GetProperty("pass_token").Clone(),
+                GenTime = genTime.Clone(),
+            };
+        }
+        catch (JsonException)
+        {
+            return default;
+        }
     }
 
     public async ValueTask<bool> TryVerifyAigisSessionAsync(IAigisProvider provider, string? rawSession, bool isOversea, CancellationToken token = default)

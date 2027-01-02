@@ -28,11 +28,11 @@ public sealed partial class CardClient
     public async ValueTask<Response<GeetestVerification>> CreateVerificationAsync(User user, CardVerificationHeaders headers, CancellationToken token)
     {
         HttpRequestMessageBuilder builder = httpRequestMessageBuilderFactory.Create()
-            .SetRequestUri(apiEndpoints.CardCreateVerification(true))
-            .SetUserCookieAndFpHeader(user, CookieType.Cookie)
-            .SetHeader("x-rpc-challenge_game", $"{headers.ChallengeGame}")
-            .SetHeader("x-rpc-challenge_path", headers.ChallengePath)
-            .Get();
+            .SetRequestUri(apiEndpoints.CardCreateVerification(true, "v4"))
+            .SetUserCookieAndFpHeader(user, CookieType.Cookie);
+
+        SetChallengeHeaders(builder, headers);
+        builder.Get();
 
         await builder.SignDataAsync(DataSignAlgorithmVersion.Gen2, SaltType.X4, false).ConfigureAwait(false);
 
@@ -47,10 +47,10 @@ public sealed partial class CardClient
     {
         HttpRequestMessageBuilder builder = httpRequestMessageBuilderFactory.Create()
             .SetRequestUri(apiEndpoints.CardVerifyVerification())
-            .SetUserCookieAndFpHeader(user, CookieType.Cookie)
-            .SetHeader("x-rpc-challenge_game", $"{headers.ChallengeGame}")
-            .SetHeader("x-rpc-challenge_path", headers.ChallengePath)
-            .PostJson(new GeetestWebResponse(challenge, validate));
+            .SetUserCookieAndFpHeader(user, CookieType.Cookie);
+
+        SetChallengeHeaders(builder, headers);
+        builder.PostJson(new GeetestWebResponse(challenge, validate));
 
         await builder.SignDataAsync(DataSignAlgorithmVersion.Gen2, SaltType.X4, false).ConfigureAwait(false);
 
@@ -59,6 +59,35 @@ public sealed partial class CardClient
             .ConfigureAwait(false);
 
         return Response.Response.DefaultIfNull(resp);
+    }
+
+    public async ValueTask<Response<VerificationResult>> VerifyVerificationAsync(User user, CardVerificationHeaders headers, GeetestV4VerificationPayload payload, CancellationToken token)
+    {
+        HttpRequestMessageBuilder builder = httpRequestMessageBuilderFactory.Create()
+            .SetRequestUri(apiEndpoints.CardVerifyVerification())
+            .SetUserCookieAndFpHeader(user, CookieType.Cookie);
+
+        SetChallengeHeaders(builder, headers);
+        builder.PostJson(payload);
+
+        await builder.SignDataAsync(DataSignAlgorithmVersion.Gen2, SaltType.X4, false).ConfigureAwait(false);
+
+        Response<VerificationResult>? resp = await builder
+            .SendAsync<Response<VerificationResult>>(httpClient, token)
+            .ConfigureAwait(false);
+
+        return Response.Response.DefaultIfNull(resp);
+    }
+
+    private static void SetChallengeHeaders(HttpRequestMessageBuilder builder, CardVerificationHeaders headers)
+    {
+        builder.SetHeader("x-rpc-challenge_game", $"{headers.ChallengeGame}")
+            .SetHeader("x-rpc-challenge_path", headers.ChallengePath);
+
+        if (!string.IsNullOrEmpty(headers.ChallengeTrace))
+        {
+            builder.SetHeader("x-rpc-challenge_trace", headers.ChallengeTrace);
+        }
     }
 
     public async ValueTask<Response<DailyNote.WidgetDailyNote>> GetWidgetDataAsync(User user, CancellationToken token)

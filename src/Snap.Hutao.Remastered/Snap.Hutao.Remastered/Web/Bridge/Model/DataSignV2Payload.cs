@@ -11,9 +11,14 @@ public sealed class DataSignV2Payload
     [JsonPropertyName("body")]
     public string Body { get; set; } = default!;
 
-    [SuppressMessage("", "CA1308")]
     public string GetQueryParam()
     {
-        return string.Join('&', Query.OrderBy(x => x.Key).Select(x => x.Value.GetRawText()));
+        IEnumerable<string> parts = Query
+            .OrderBy(x => x.Key)
+            .Select(x => x.Value.ValueKind is JsonValueKind.True or JsonValueKind.False
+                ? $"{x.Key}={x.Value.ToString().ToLowerInvariant()}"
+                : $"{x.Key}={x.Value}");
+
+        return string.Join('&', parts);
     }
 }

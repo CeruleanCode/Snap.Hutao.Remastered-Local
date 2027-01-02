@@ -13,6 +13,18 @@ public sealed class CardVerificationHeaders
 
     public string Page { get; private set; } = string.Empty;
 
+    public string ChallengeTrace { get; private set; } = string.Empty;
+
+    public CardVerificationHeaders WithTrace(string? trace)
+    {
+        if (!string.IsNullOrWhiteSpace(trace))
+        {
+            ChallengeTrace = trace;
+        }
+
+        return this;
+    }
+
     public static CardVerificationHeaders CreateForActCalendar(IApiEndpoints apiEndpoints)
     {
         return Create(apiEndpoints.GameRecordHardChallengePath(), $"{HoyolabOptions.ToolVersion}_#/ys/calendar");

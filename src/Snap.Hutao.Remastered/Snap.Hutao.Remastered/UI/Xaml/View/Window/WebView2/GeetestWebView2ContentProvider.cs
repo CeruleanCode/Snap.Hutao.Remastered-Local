@@ -14,6 +14,8 @@ public sealed class GeetestWebView2ContentProvider : DependencyObject, IWebView2
     private readonly string? sessionId;
     private readonly string? riskType;
     private readonly bool isOversea;
+    private readonly bool isV4;
+    private readonly bool isBind;
     private readonly TaskCompletionSource resultTcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     private string? result;
@@ -30,6 +32,16 @@ public sealed class GeetestWebView2ContentProvider : DependencyObject, IWebView2
         gt = captchaId;
         this.sessionId = sessionId;
         this.riskType = riskType;
+        isV4 = true;
+    }
+
+    // Game record verification uses the GeeTest V4 "bind" product with a bare captcha id and no passport session.
+    public GeetestWebView2ContentProvider(string captchaId, string? riskType)
+    {
+        gt = captchaId;
+        this.riskType = riskType;
+        isV4 = true;
+        isBind = true;
     }
 
     public ElementTheme ActualTheme { get; set; }
@@ -43,7 +55,12 @@ public sealed class GeetestWebView2ContentProvider : DependencyObject, IWebView2
         ArgumentNullException.ThrowIfNull(CoreWebView2);
 
         CoreWebView2.WebMessageReceived += OnWebMessageReceived;
-        bool isV4 = sessionId is not null;
+
+        string loaderUrl = isV4
+            ? (isBind ? "https://act.mihoyo.com/common/event/libs/geetest-sdk/gt4.js" : "https://static.geetest.com/v4/gt4.js")
+            : "https://static.geetest.com/static/js/gt.0.5.0.js";
+        string product = isBind ? "bind" : "popup";
+        string userInfoOption = isBind ? string.Empty : "userInfo: JSON.stringify({ session_id: " + ToScriptString(sessionId) + " }),";
 
         CoreWebView2.NavigateToString($$"""
             <!doctype html>
@@ -74,9 +91,7 @@ public sealed class GeetestWebView2ContentProvider : DependencyObject, IWebView2
                     };
                     const isV4 = {{(isV4 ? "true" : "false")}};
                     const loader = document.createElement("script");
-                    loader.src = isV4
-                        ? "https://static.geetest.com/v4/gt4.js"
-                        : "https://static.geetest.com/static/js/gt.0.5.0.js";
+                    loader.src = {{ToScriptString(loaderUrl)}};
                     loader.onerror = showError;
                     loader.onload = () => {
                         const initializeCaptcha = isV4 ? window.initGeetest4 : window.initGeetest;
@@ -88,10 +103,11 @@ public sealed class GeetestWebView2ContentProvider : DependencyObject, IWebView2
                             const options = isV4 ? {
                                 captchaId: {{ToScriptString(gt)}},
                                 riskType: {{ToScriptString(riskType)}} || undefined,
-                                userInfo: JSON.stringify({ session_id: {{ToScriptString(sessionId)}} }),
+                                {{userInfoOption}}
+                                language: "zho",
                                 protocol: "https://",
                                 https: true,
-                                product: "popup",
+                                product: {{ToScriptString(product)}},
                                 onError: showError
                             } : {
                                 protocol: "https://",

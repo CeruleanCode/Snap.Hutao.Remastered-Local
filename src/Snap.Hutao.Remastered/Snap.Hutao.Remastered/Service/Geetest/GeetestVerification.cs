@@ -16,4 +16,10 @@ public sealed class GeetestVerification
 
     [JsonPropertyName("new_captcha")]
     public int NewCaptcha { get; set; }
+
+    [JsonPropertyName("captcha_version")]
+    public string CaptchaVersion { get; set; } = string.Empty;
+
+    [JsonPropertyName("v4")]
+    public GeetestV4Verification? V4 { get; set; }
 }
